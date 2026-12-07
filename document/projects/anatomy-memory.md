@@ -17,7 +17,7 @@ title: "anatomy_memory"
 
 ## 与 AELS 的关系
 
-属于教学线「C++ 工程实践」分组，由 [engineering_cpp](/projects/engineering-cpp) 组织，与 [Tutorial_cpp_SimpleIniParser](/projects/tutorial-cpp-simple-ini-parser) 同为 hub 的 spoke：一个做小库的工程闭环，一个做内存管理的高阶工程实验。
+属于教学线「C++ 工程实践」分组，是 [aex](/projects/aex) 的 spoke，与 [Tutorial_cpp_SimpleIniParser](/projects/tutorial-cpp-simple-ini-parser) 并列：一个做小库的工程闭环，一个做内存管理的高阶工程实验。
 
 ## 链接
 

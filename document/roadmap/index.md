@@ -14,7 +14,7 @@ flowchart TB
     START --> CPP["C++ 深化<br/>Tutorial_AwesomeModernCPP"]
 
     C --> SYS["系统基本功<br/>PenguinLab / Tutorial_FreeRTOS / 硬件知识"]
-    CPP --> ENG["工程桥梁<br/>engineering_cpp 与独立工程项目"]
+    CPP --> ENG["工程桥梁<br/>aex 与独立工程项目"]
 
     C --> MCU["MCU 实践<br/>ST-Forge"]
     C --> ELINUX["嵌入式 Linux 实践<br/>imx-forge / rk-forge"]
@@ -38,7 +38,7 @@ flowchart TB
 |---|---|---|
 | 建议继续 | 常见且自然的学习顺序，但不是强制门禁 | EmbedBox 之后继续学习 C-Journey 或 ModernCPP |
 | 按需深化 | 可以提前学习，也可以在实践中遇到问题再回来补 | 用 PenguinLab 理解 Linux 内核机制 |
-| 工程桥梁 | 把语言知识带入需求、设计、测试、版本和下游消费 | engineering_cpp 与 SimpleIniParser |
+| 工程桥梁 | 把语言知识带入需求、设计、测试、版本和下游消费 | aex 与 SimpleIniParser |
 | 提供验证 | 支撑课程或产品验证，本身不是固定下一课 | micro-forge 支撑部分 STM32 固件实验 |
 | 被实际消费 | 通过固定依赖或交付契约进入真实工程 | imx/rk 使用 buildmeter |
 | 稳定重放 | 产品继续前进，教学仓库选择稳定能力讲解 | Cinux-Book 重放 Cinux 稳定能力 |
@@ -59,7 +59,7 @@ imx-forge 适合第一次打通完整板级链路；rk-forge 根据开发板与�
 
 ### [Cinux：产品与教学重放](/roadmap/04-specialty/)
 
-Cinux 持续探索前沿操作系统能力，Cinux-Book 负责选择稳定切片进行教学重放。GUI 框架由 visor 承接（跨宿主 GUI 框架，Cinux 是宿主之一），桌面壳由 vesper 承接，两仓公开后在项目目录登记。
+Cinux 持续探索前沿操作系统能力，Cinux-Book 负责选择稳定切片进行教学重放。GUI 框架由 visor 承接（跨宿主 GUI 框架，Cinux 是宿主之一），桌面壳由 vesper 承接。
 
 ## 共同验证底线
 

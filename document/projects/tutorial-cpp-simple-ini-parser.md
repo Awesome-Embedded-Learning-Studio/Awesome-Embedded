@@ -17,7 +17,7 @@ title: "Tutorial_cpp_SimpleIniParser"
 
 ## 与 AELS 的关系
 
-属于教学线「C++ 工程实践」分组，由 [engineering_cpp](/projects/engineering-cpp) 组织：hub 讲横向工程方法，本仓把方法在一个边界明确的小库里走完整。适合作为从「会写 C++」到「会做工程」的第一步。
+属于教学线「C++ 工程实践」分组，是 [aex](/projects/aex) 的 spoke：aex 讲横向工程方法，本仓把方法在一个边界明确的小库里走完整。适合作为从「会写 C++」到「会做工程」的第一步。
 
 ## 链接
 

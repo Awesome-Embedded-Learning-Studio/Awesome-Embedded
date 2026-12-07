@@ -12,7 +12,7 @@ title: "QuarkWidgets"
 
 ## 与 AELS 的关系
 
-属于产品线「组件与库」分组，是组织 Qt 项目的 UI 基座：[CFDesktop](/projects/cfdesktop) 直接构筑其上，[CFDeskit](/projects/cfdeskit) 应用集消费它。教学线（如 [Tutorial_AwesomeQt](/projects/tutorial-awesome-qt)）可选取稳定组件做工程交接案例。
+属于产品线「组件与库」分组，是组织 Qt 项目的 UI 基座：[CFDesktop](/projects/cfdesktop) 直接构筑其上，桌面自带的应用集（原 CFDeskit 仓）也消费它。教学线（如 [Tutorial_AwesomeQt](/projects/tutorial-awesome-qt)）可选取稳定组件做工程交接案例。
 
 ## 链接
 

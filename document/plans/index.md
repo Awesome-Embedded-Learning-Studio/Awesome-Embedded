@@ -18,6 +18,4 @@ title: "项目规划"
 - [PenguinLab 规划](/plans/penguin-lab)
 - [lightroot 规划](/plans/lightroot)
 - [micro-forge 规划](/plans/micro-forge)
-- [engineering_cpp 规划](/plans/engineering-cpp)
 - [bootflint 规划](/plans/bootflint)
-- [aels-prism 规划](/plans/aels-prism)

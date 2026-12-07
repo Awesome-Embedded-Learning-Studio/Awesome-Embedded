@@ -25,7 +25,7 @@ export default defineProject({
       { text: '从这里开始', link: '/guide/' },
       { text: '学习关系', link: '/roadmap/' },
       { text: '仓库目录', link: '/projects/' },
-      { text: '视频', link: 'https://github.com/Awesome-Embedded-Learning-Studio/aels-prism' },
+      { text: '视频', link: 'https://space.bilibili.com/294645890' },
       { text: '文章', link: '/blog/' },
       {
         text: '社区与参与',

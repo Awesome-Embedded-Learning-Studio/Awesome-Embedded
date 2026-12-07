@@ -15,6 +15,7 @@ title: "CFDesktop"
 - Material Design 3 设计语言
 - `base` 基础层与硬件检测 / HWTier 分级
 - QuarkWidgets 提供 19 个可复用 UI 控件
+- 自带桌面应用集（计算器、记事本、闹钟、日历、系统状态监视）与壁纸资源包（原 CFDeskit、CF-Gallery 仓）
 - Windows 与 WSL X11 开发后端
 - UI / desktop 最小启动闭环正在建设
 - Wayland、EGLFS / LinuxFB、输入抽象与模拟器仍在规划中
@@ -27,7 +28,7 @@ title: "CFDesktop"
 
 ## 与 AELS 的关系
 
-属于产品线「CF 桌面生态」分组的产品主体：消费 [QuarkWidgets](/projects/quark-widgets) 与 [aex](/projects/aex)，与 [CFDeskit](/projects/cfdeskit) 通过应用契约协作，[CF-Gallery](/projects/cf-gallery) 提供资源供应链；部署与真板验收依托 [imx-forge](/projects/imx-forge)、[rk-forge](/projects/rk-forge) 提供的 Linux 平台。
+属于产品线「CF 桌面生态」分组的产品主体：消费 [QuarkWidgets](/projects/quark-widgets) 与 [aex](/projects/aex)；原 CFDeskit 的应用集与 CF-Gallery 的壁纸资源包已并进本仓；部署与真板验收依托 [imx-forge](/projects/imx-forge)、[rk-forge](/projects/rk-forge) 提供的 Linux 平台。
 
 ## 链接
 

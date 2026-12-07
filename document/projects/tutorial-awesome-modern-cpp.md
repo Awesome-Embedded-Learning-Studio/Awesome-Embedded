@@ -17,7 +17,7 @@ title: "Tutorial_AwesomeModernCPP"
 
 ## 与 AELS 的关系
 
-属于教学线「工具与语言基础」分组，是[学习地图](/roadmap/)第一支柱的 C++ 语言承重墙。它为 C++ 工程实践（[engineering_cpp](/projects/engineering-cpp)）与产品组件（[QuarkWidgets](/projects/quark-widgets) 等）提供语言基础。
+属于教学线「工具与语言基础」分组，是[学习地图](/roadmap/)第一支柱的 C++ 语言承重墙。它为 C++ 工程实践（[aex](/projects/aex)）与产品组件（[QuarkWidgets](/projects/quark-widgets) 等）提供语言基础。
 
 ## 链接
 

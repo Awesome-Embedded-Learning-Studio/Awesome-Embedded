@@ -22,7 +22,7 @@ title: "工具、语言与工程基础"
 
 ## 工程桥梁：完整做完一件事
 
-共同工程方法由 [engineering_cpp](/projects/engineering-cpp) 来讲，具体的项目我们放在独立仓库里：
+共同工程方法由 [aex](/projects/aex) 来讲，具体的项目我们放在独立仓库里：
 
 - [SimpleIniParser](/projects/tutorial-cpp-simple-ini-parser)：从明确的 INI 子集出发，建立错误模型、正反测试、安装、版本和真实消费。
 - [anatomy_memory](/projects/anatomy-memory)：从不变量、sanitizer 和并发检查入手，证明正确，再严谨讨论性能。

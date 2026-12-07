@@ -46,9 +46,9 @@ CORE_REPOS = ["EmbedBox", "C-Journey"]
 
 # Pillar -> repo short-names. Short-names MUST match the url tail in
 # org-repos.yml exactly (case-sensitive: ST-Forge, h618_forge, aex).
-# Private repos (aels-prism, visor) stay unlisted: plain https clone cannot
-# see them. Append a repo here only after it goes public and is registered
-# in org-repos.yml.
+# Private repos (eai, aels-standard, bootflint) stay unlisted: plain https
+# clone cannot see them. Append a repo here only after it goes public and is
+# registered in org-repos.yml.
 TRACKS = {
     "fundamentals": ["EmbedBox", "C-Journey", "Tutorial_FreeRTOS", "PenguinLab",
                      "Tutorial_AwesomeHardware", "Tutorial_AwesomeQt",

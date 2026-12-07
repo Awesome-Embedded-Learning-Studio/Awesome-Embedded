@@ -28,7 +28,7 @@ const groups: Group[] = [
     secondary: [
       { href: '/guide/', zh: ['入门指南', '第一次来'], en: ['Getting started', 'For new readers'] },
       { href: '/blog/', enHref: 'https://aels.hashnode.dev', zh: ['文章', '教程与笔记'], en: ['Articles', 'Tutorials and notes'] },
-      { href: 'https://github.com/Awesome-Embedded-Learning-Studio/aels-prism', zh: ['视频', 'aels-prism'], en: ['Videos', 'aels-prism'] },
+      { href: 'https://space.bilibili.com/294645890', zh: ['视频', 'B 站频道'], en: ['Videos', 'Bilibili channel'] },
     ],
   },
   {

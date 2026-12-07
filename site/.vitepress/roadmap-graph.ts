@@ -70,7 +70,7 @@ export const roadmapNodes: RoadmapNode[] = [
   { id: 'MF',   name: 'micro-forge', sub: 'MCU 验证底座',      x: 232,  y: 496, w: 140, h: 46, type: 'sup',   badge: '02', seedStar: 6,   repo: github('micro-forge'), href: '/projects/micro-forge/' },
   { id: 'BM',   name: 'buildmeter', sub: '构建基建',           x: 580,  y: 664, w: 126, h: 46, type: 'sup',   badge: '03', seedStar: 0,   repo: github('buildmeter'), href: '/projects/buildmeter/' },
   { id: 'CFB',  name: 'CFBox',      sub: 'userspace 结课',     x: 700,  y: 664, w: 146, h: 58, type: 'proj',  badge: '03', seedStar: 13,  repo: github('CFBox'),      href: '/projects/cfbox/' },
-  { id: 'ECP',  name: 'eng. cpp',   sub: '工程方法 hub',       x: 902,  y: 664, w: 142, h: 58, type: 'proj',  badge: '01', seedStar: 2,   repo: github('engineering_cpp'), href: '/projects/engineering-cpp/' },
+  { id: 'ECP',  name: 'aex',       sub: '工程方法 hub · 基础库', x: 902,  y: 664, w: 142, h: 58, type: 'proj',  badge: '01', seedStar: 2,   repo: github('aex'), href: '/projects/aex/' },
   { id: 'SIP',  name: 'IniParser',  sub: '首个小工程 spoke',   x: 1064, y: 664, w: 148, h: 58, type: 'proj',  badge: '01', seedStar: 10,  repo: github('Tutorial_cpp_SimpleIniParser'), href: '/projects/tutorial-cpp-simple-ini-parser/' },
   { id: 'CBK',  name: 'Cinux-Book', sub: 'OS 教学重放',        x: 748,  y: 816, w: 148, h: 58, type: 'proj',  badge: '04', seedStar: 50,  repo: github('Cinux-Book'), href: '/projects/cinux-book/' },
   { id: 'CIN',  name: 'Cinux',      sub: 'OS 产品线',          x: 928,  y: 816, w: 132, h: 58, type: 'proj',  badge: '04', seedStar: 38,  repo: github('Cinux'),     href: '/projects/cinux/' },

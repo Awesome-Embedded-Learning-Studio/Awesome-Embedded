@@ -3,14 +3,14 @@ import type { IssueRecord } from './issue-live'
 // 看板按技术主题浏览，项目目录仍按教学、产品和基建组织。
 // 这里只登记已公开的仓库。新仓未归类前仍能从「其他仓库」进入。
 export const issueGroups = [
-  ['basics', '基础', 'Fundamentals', ['EmbedBox', 'C-Journey', 'Tutorial_AwesomeModernCPP', 'engineering_cpp', 'Tutorial_cpp_SimpleIniParser', 'anatomy_memory', 'Tutorial_AwesomeHardware']],
+  ['basics', '基础', 'Fundamentals', ['EmbedBox', 'C-Journey', 'Tutorial_AwesomeModernCPP', 'Tutorial_cpp_SimpleIniParser', 'anatomy_memory', 'Tutorial_AwesomeHardware']],
   ['os', '操作系统', 'Operating systems', ['Cinux', 'Cinux-Book', 'ZerOS', 'Tutorial_FreeRTOS']],
   ['architecture', '体系结构与启动', 'Architecture & boot', ['micro-forge']],
   ['mcu', '嵌入式单片机', 'Microcontrollers', ['ST-Forge', 'BareMetal-Drivers', 'bareline', 'libestdx']],
   ['linux', 'Linux', 'Linux', ['imx-forge', 'rk-forge', 'h618_forge', 'devtree-journey', 'PenguinLab', 'CFBox', 'lightroot']],
-  ['desktop', 'Qt 与桌面', 'Qt & desktop', ['Tutorial_AwesomeQt', 'QuarkWidgets', 'CFDesktop', 'CFDeskit', 'CF-Gallery', 'qt-compile-pipeline', 'visor', 'vesper']],
+  ['desktop', 'Qt 与桌面', 'Qt & desktop', ['Tutorial_AwesomeQt', 'QuarkWidgets', 'CFDesktop', 'qt-compile-pipeline', 'visor', 'vesper']],
   ['vision', '视觉与嵌入式 AI', 'Vision & embedded AI', ['edgecv']],
-  ['org', '站点、社区与工程工具', 'Site, community & tools', ['Awesome-Embedded', 'loupe', 'aels-prism', 'community', '.github', 'buildmeter', 'aex']],
+  ['org', '站点、社区与工程工具', 'Site, community & tools', ['Awesome-Embedded', 'loupe', 'community', '.github', 'buildmeter', 'aex']],
   ['other', '其他仓库', 'Other repositories', []],
 ] as const
 
