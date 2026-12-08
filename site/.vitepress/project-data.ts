@@ -33,6 +33,8 @@ export interface AelsProject<L extends ProjectLane = ProjectLane> {
   description: string
   evidence: string
   relations: string[]
+  /** 本仓 TODO 页在仓库里的路径，不填默认根目录 TODO.md。各仓的文档目录不统一，所以按仓配 */
+  todo?: string
 }
 
 export interface LaneGroup<L extends ProjectLane = ProjectLane> {
@@ -255,6 +257,7 @@ export const projects: AelsProject[] = [
     name: 'ST-Forge',
     slug: 'st-forge',
     repo: github('ST-Forge'),
+    todo: 'documentations/todo/README.md',
     lane: 'learning',
     group: 'mcu-practice',
     kind: 'MCU 工坊',
@@ -546,11 +549,24 @@ export const projects: AelsProject[] = [
     if (!groupIds[project.lane].has(project.group)) {
       throw new Error(`project-data: 项目 ${project.name} 的 group "${project.group}" 不属于 lane "${project.lane}"`)
     }
+    if (project.todo && /^\//.test(project.todo)) {
+      throw new Error(`project-data: 项目 ${project.name} 的 todo 要写仓库内的相对路径，不以 / 开头`)
+    }
     if (seenSlugs.has(project.slug)) {
       throw new Error(`project-data: slug "${project.slug}" 重复（${project.name}）`)
     }
     seenSlugs.add(project.slug)
   }
+}
+
+export const DEFAULT_TODO_PATH = 'TODO.md'
+const projectBySlug = new Map(projects.map((project) => [project.slug, project]))
+/** 某座仓的 TODO 页在 GitHub 上的地址，总站「路线与进行中」的细节链接从这里来 */
+export function projectTodoUrl(slug: string | undefined): string | undefined {
+  if (!slug) return undefined
+  const project = projectBySlug.get(slug)
+  if (!project) return undefined
+  return `${project.repo}/blob/HEAD/${project.todo || DEFAULT_TODO_PATH}`
 }
 
 export const publicProjectNames = projects.map((project) => project.name)

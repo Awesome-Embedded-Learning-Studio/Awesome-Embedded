@@ -4,14 +4,15 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { todoItems } from '../todo-data'
-import { publicProjectNames, projectSlugs } from '../project-data'
+import { publicProjectNames, projectSlugs, projectTodoUrl } from '../project-data'
 
 const CWD = process.cwd()
 
 {
   const ids = new Set<string>()
   const slugs = new Set(projectSlugs)
-  const publicRepos = new Set([...publicProjectNames, 'Awesome-Embedded'])
+  // Awesome-Embedded 与 bootflint 已公开，但还没上架项目目录，先按仓名放行
+  const publicRepos = new Set([...publicProjectNames, 'Awesome-Embedded', 'bootflint'])
   for (const item of todoItems) {
     if (ids.has(item.id)) throw new Error(`todo-data: id "${item.id}" 重复`)
     ids.add(item.id)
@@ -24,15 +25,19 @@ const CWD = process.cwd()
       throw new Error(`todo-data: ${item.id} 的 projectSlug "${item.projectSlug}" 不在 project-data 里`)
     }
 
-    if (item.link && /^https:\/\/github\.com\//.test(item.link)) {
-      const repo = item.link.split('/').pop() || ''
+    // 三样缺一不可：终点、现在的位置、去哪里看细节。细节链接没手写时，按 project-data 的 todo 路径拼
+    if (!item.goal || !item.now) {
+      throw new Error(`todo-data: ${item.id} 缺 goal 或 now，两条都要写`)
+    }
+    if (!item.detail && !projectTodoUrl(item.projectSlug)) {
+      throw new Error(`todo-data: ${item.id} 没有 detail，projectSlug 也对不上 project-data，细节链接拼不出来`)
+    }
+
+    if (/^https:\/\/github\.com\//.test(item.detail)) {
+      const repo = item.detail.split('/').pop() || ''
       if (!publicRepos.has(repo)) {
         throw new Error(`todo-data: ${item.id} 外链的仓库 ${repo} 未在公开清单里，公开板不链私有仓`)
       }
-    }
-
-    if (item.status === 'done' && !item.link) {
-      throw new Error(`todo-data: 已完成的 ${item.id} 必须带证据链接`)
     }
   }
 
@@ -67,7 +72,7 @@ const CWD = process.cwd()
 
   const banned = /(Q|J|A)\d|待拍|未拍|候选|预算|\d+\s*小时/
   for (const item of todoItems) {
-    const text = `${item.title} ${item.desc}`
+    const text = `${item.title} ${item.goal} ${item.now}`
     const hit = privateNames.find((name) => name && text.toLowerCase().includes(name.toLowerCase()))
     if (hit) throw new Error(`todo-data: ${item.id} 的文案出现私有仓 ${hit}，公开板不写未公开的仓名`)
     if (banned.test(text)) {
