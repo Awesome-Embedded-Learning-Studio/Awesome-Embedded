@@ -138,6 +138,18 @@ export const todoItems: TodoItem[] = [
     month: '2026-10',
   },
   {
+    id: 'modern-cpp-second-year',
+    title: 'TAMCPP 第二年课程建设',
+    track: 'learning',
+    status: 'queued',
+    phase: 'ongoing',
+    projectSlug: 'tutorial-awesome-modern-cpp',
+    goal: '到 2027 年 12 月 8 日，TAMCPP 的核心教程在普通 Markdown 和网站上都能顺畅阅读。读者从卷一出发，能按目标选路，做完一个可验证的现代 C++ 项目，并按发布版本找到对应教程和代码。',
+    now: '年度定位与验收目标已定，仓内执行计划尚未编写（2026-12）',
+    detail: '/plans/tutorial-awesome-modern-cpp',
+    month: '2026-12',
+  },
+  {
     id: 'st-forge-revive',
     title: 'ST-Forge 正文成型',
     track: 'learning',

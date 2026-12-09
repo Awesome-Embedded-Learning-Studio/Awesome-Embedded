@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, defineComponent, h, onMounted, ref, watch, type PropType } from 'vue'
+import { withBase } from 'vitepress'
 import { todoItems, trackLabels, phaseOrder, phaseLabels } from '../../todo-data'
 import type { TodoItem, TodoPhase } from '../../todo-data'
 import { projectTodoUrl } from '../../project-data'
@@ -26,16 +27,16 @@ const counts = computed(() => {
 })
 
 function href(item: TodoItem): string {
-  if (item.projectSlug) return `/projects/${item.projectSlug}/`
-  return item.detail || '/'
+  if (item.projectSlug) return withBase(`/projects/${item.projectSlug}`)
+  return withBase(item.detail || '/')
 }
 // 细节链接：条目手写的优先，否则按仓在 project-data 里配的 todo 路径拼
-function detailHref(item: TodoItem): string {
+function detailUrl(item: TodoItem): string {
   return item.detail || projectTodoUrl(item.projectSlug) || '/'
 }
 
 function detailLabel(item: TodoItem): string {
-  const url = detailHref(item)
+  const url = detailUrl(item)
   if (/\/blob\/HEAD\//.test(url)) return '去仓库看 TODO'
   if (/^https?:\/\//.test(url)) return '去仓库看细节'
   if (/^\/plans\//.test(url)) return '去规划页看细节'
@@ -77,7 +78,7 @@ const CardRows = defineComponent({
       h('div', { class: 'card-rows' }, [
         h('dl', { class: 'card-row' }, [h('dt', '终点'), h('dd', props.item.goal)]),
         h('dl', { class: 'card-row' }, [h('dt', '现在'), h('dd', props.item.now)]),
-        h('a', { class: 'card-detail', href: detailHref(props.item) }, `${detailLabel(props.item)} →`),
+        h('a', { class: 'card-detail', href: withBase(detailUrl(props.item)) }, `${detailLabel(props.item)} →`),
       ])
   },
 })

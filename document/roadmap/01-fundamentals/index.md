@@ -16,7 +16,7 @@ title: "工具、语言与工程基础"
 
 [C-Journey](/projects/c-journey) 为 C 语言学习服务。编译单元、符号、链接、库、调试、测试和系统调用这些内容，我们会在“怎样写好和理解 C 程序”的上下文里重新遇到。
 
-[Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 为 C++ 学习服务。名称修饰、模板实例化、ODR、ABI、资源管理、并发、性能和工程构建，我们沿着现代 C++ 的语言模型和领域实践继续往深走。
+[Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 是现代 C++ 主课。即使你已经会 C 或做过嵌入式，也从[卷一](https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeModernCPP/vol1-fundamentals/)进入，熟悉的环境搭建和 C 补充可以跳过。从类型与值类别、类和模板初步往下走，再按目标选工程实践或领域应用。
 
 所以仓库之间存在内容交叉是正常的。同一个工具，在三个仓库里干的活不一样：EmbedBox 里会用就行，C-Journey 里要懂它和链接的关系，ModernCPP 里要懂它和构建的关系。
 

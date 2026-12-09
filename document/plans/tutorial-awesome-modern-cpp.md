@@ -4,95 +4,67 @@ title: "Tutorial_AwesomeModernCPP 规划"
 
 # Tutorial_AwesomeModernCPP 规划
 
-## 这个仓库是什么
+[**Tutorial_AwesomeModernCPP**][repo]（简称 TAMCPP）是一套现代 C++ 教程，按十卷组织，从 C 语言基础讲到现代 C++、软件工程和领域实践。教程正文与配套代码放在同一个仓库，也可以在[教程站][site]阅读。
 
-组织内 star 数最高的仓库，做体系化的现代 C++ 教学。主体是 VitePress 文档站，十卷结构，430 篇以上的文章从 C 语言基础一直覆盖到 C++23，中英双语，英文覆盖 92%（684/741 篇已翻译，数字来自仓库 README）。嵌入式线落在 STM32F1，以 Renode 模拟器为主验证环境，不买开发板也能点亮 LED，寄存器采样可以证明灯真的在闪。特色栏目有崩溃实验室（故意写崩的代码、修好的版本和一步步排查的实录）、卷九的 Chromium 真源码研读（如 OnceCallback）、卷十的 CppCon 演讲读书笔记。社区内容经 community 区合入，交流入口是 QQ 群 1107100989。
+## 第二年目标
 
-## 现状
+到 2027 年 12 月 8 日，TAMCPP 的核心教程在普通 Markdown 和网站上都能顺畅阅读。读者从卷一出发，能按目标选路，做完一个可验证的现代 C++ 项目，并按发布版本找到对应教程和代码。
 
-证据来自仓库 README、提交记录和 2026-10-02 的组织快照，取证时拿不到的如实标注待核实。
+## 当前进展
 
-组织侧数据：146 star（2026-10-02 组织快照转述，当期 star 与 fork 没有重拉，待核实），快照记录最后提交在 2026-09-28。仓库地址迁移过一次（提交 b37c684e）。
+以下状态以 TAMCPP 公开主分支的[提交 `7be720b5`][baseline]为准。
 
-活跃度，按提交记录前 20 条归类：
+- [卷七软件工程实践][engineering]已有正文和配套 `greet` 示例。[版本管理与发布][release-chapter]等文章仍标为初稿。
+- STM32F103 已有 LED 和 UART 串口教程。[F103 模式站][patterns]已有日志组件系列，其中还没有对象池、侵入式容器和中断安全的专题教程。[I2C 传感器驱动][i2c]和 [F103 到 F407 的迁移][migration]仍是占位页。
+- [TinyInferCpp 的 Dense 阶段][dense]已有全连接层的教程、实现和测试。完整的桌面推理项目仍是本年交付项。
+- [编译与链接卷首页][compilation]注明已重写 16 篇。[Cinux-Book 衔接导读][os-guide]已经给出前置知识、构建方法和跟读入口。
 
-- 社区内容持续合入。boost.asio 教程 01 到 06 分六个 PR 进仓（#290、#291、#292、#297、#298、#299），另有社区 UI 更新（#295）。
-- 社区之外的仓内更新有 C 与 C++ 的 CPU cookbook、char8_t 补充（#284）、编译技术原理卷更新（#293）、roadmap 打磨（#289）、第 4 周崩溃实验室与 Windows Build（#287）、每周题第 4 周。
-- 以上按提交信息的落点归类，提交者身份在材料里看不到，内外归属待核实。两边合在一起说明快照日前仓库处在内容活跃期，社区合入通道和仓内更新都在，没有停滞信号。2026-09-28 之后的情况材料判断不了，待核实。
+## 并行推进的方向
 
-产品形态：GitHub Pages 自动部署，CI Build 徽章在。Release 与 Tag 徽章也在，具体版本号与发布历史没有取到，待核实。教程正文与代码工程放在同一个仓里（documents、code、site、scripts、changelogs、todo、third_party，配 pnpm workspace）。
+### 持续改善教程与阅读体验
 
-内容完成度：下表摘自 2026-07-11 的全卷篇目扫描，扫描时中英文计数是对齐的，这里只留卷名、篇数和最大洼地。
+持续修订核心教程的讲解顺序、代码说明和章节导航。读者只打开普通 Markdown，也能找到前置知识、示例代码和下一篇。网站可以用交互组件辅助理解，但必要的说明、步骤和结果要在普通 Markdown 里读得到。
 
-| 卷/区 | 篇数与状态 | 主要洼地 |
-| --- | --- | --- |
-| vol1 基础 | 87/87 完工，处在风格打磨期 | 去 AI 味体量全仓最大，47 个学习目标框加 75 个小结段，中英双轨 |
-| vol2 现代特性 | 44/44 成熟稳定，全仓典范 | 几乎没有，只差 C++23 衔接补充 |
-| vol3 标准库 | 40/40 全卷完工 | roadmap 标记过时，tuple、bit、PMR 三篇未补，约 15 个代码洼地 |
-| vol4 高级 | 29/29 半成品加大空白 | 模板、concepts、reflection 全空，协程文无工程，02 英文截断，扫描标它全仓优先级最高 |
-| vol5 并发 | 56/56 成熟稳定 | 8 个 Lab 只有 Lab0 和 Lab1 有代码，宣传口径虚高 |
-| vol6 性能 | 47/47，质量标杆 | 补实测与 web 核证，QUEUE 头部状态过时 |
-| vol7 工程 | 9/9，全仓最薄 | 依赖管理方法论篇未写 |
-| vol8 embedded | 62/62，实战旗舰完整 | 三篇深度极不均（ETL 84 行、Slab 117 行、寄存器 181 行），14 篇残留旧前缀 |
-| vol8 ai | 10/10，Stage 0/1 完工 | Stage 2 到 8 待推进 |
-| vol8 cpp-deep-dives | 8/8，指针语义系列完整 | 与 vol9 WeakPtr 缺交叉互链 |
-| vol9 开源 | 110/110，chrome 四组件完工 | 六项源码深读（fmt、expected、doctest、asio、spdlog、Swiss Table）未启动 |
-| vol10 课程 | 实际 4/109，完成度 3.7% | 109 场缓存就绪的 CppCon 演讲还没动 |
-| compilation | 10/10，搬运自博客 | 全卷待重写，description 20 个空缺，无独立 CMake 工程 |
-| cpp-reference | 40/40，双视图扎实 | C++26 全空白，C++23 还有 10 篇以上 |
-| community | 5/5，机制完备 | articles 收录区空 |
-| appendix | 1/1，几乎空区 | 仅术语表 |
+### 从卷一选路，按需要接到其他仓库
 
-这张表的时间风险要交代清楚。扫描完成于 2026-07-11，距今三个多月，boost.asio 教程与编译卷更新等提交它没有覆盖（这批提交是否都发生在扫描之后，提交记录没有日期字段，只能推断，待核实）。表里的状态不保证到今天仍然成立，动手前先核对。
+所有路线都以卷一为入口。初学者按顺序读，已经会 C 或做过嵌入式开发的读者可以跳过熟悉的内容，直接找到需要补的现代 C++ 知识。每条路线说明哪些章节必读、能做完什么项目，以及读者准备好后可以去哪继续。
 
-## 下一代方向
+缺少工具基础时，读者可以到 [EmbedBox](/projects/embedbox) 补齐，再回到原路线。想继续练 C++ 工程实践，可接 [aex](/projects/aex)。想深入 STM32 或实时系统，可分别接 [ST-Forge](/projects/st-forge) 和 [ZerOS](/projects/zeros)。想跟写 x86-64 操作系统，可接 [Cinux-Book](/projects/cinux-book)。对设备上的 AI 感兴趣，可以做完桌面推理项目后再看 [eai 的教学规划](/plans/eai)。
 
-主推方向是 AI 卷 TinyInferCpp-Lab 从 Stage 2 继续推进，作为当前主轴。TinyInferCpp-Lab 是卷八 AI 卷的连载，学习者自己写一个小型推理框架，再用它跑真实任务。Stage 0 与 Stage 1 已完工，后续 Stage 2 到 8 待推进。
+### 做完重点教学项目
 
-为什么主推它：
+- **卷七软件工程实践。** 审阅并明确必读篇目，让读者沿着同一个 `greet` 小项目完成构建、测试和发布。
+- **STM32 实践。** 让读者在 Renode 模拟器里跑通 STM32F103 的 LED 和 UART 示例，并补上可验证的 I2C 传感器驱动练习。STM32F407 只做一个从 F103 迁移的示例，讲清哪些配置要换、哪些应用代码能保留。与 ST-Forge 共用的示例相互链接，各自讲清本路线的学习重点。
+- **TinyInferCpp。** 让读者在桌面电脑上跑完一次端到端推理，用固定输入核对输出。设备侧的后续实践指向 eai。第二年不把微控制器（MCU）移植列为验收条件。
 
-- 它是组织下一代规划里唯一点名继续推进的本仓方向，工作随 C++ 内容轮转领取，主轴不另立。
-- 它一头连着设备 AI 方向。组织规划要在真实设备上跑模型并构建应用，教学面就放在这一卷，这里讲推理机制和语言基础，板级仓库讲部署和测量。RK3588 的落点在 [rk-forge](/projects/rk-forge) 的 NPU 章，STM32 侧落点未定，两边将来能接上。
-- 这条线往前推进，每一段都有可跑的产物，交付可见。已完工的两个 Stage 说明它有连续的节奏。
-- 视频线在 B 站更新（《现代 C++ 工程实践》合集由 [aex](/projects/aex) 配套），第一批视频从 C++ 切入，素材从已经跑通的例子里挑。TinyInferCpp 的 Stage 0/1 是现成的跑通素材，推进 AI 卷就是持续给视频线提供可选素材。
+### 持续验证示例
 
-备选与排队：
+为核心示例写清工具版本、运行环境、执行步骤和预期结果。能自动检查的就放进持续集成（CI），让修改后能重跑。教程分别标明哪些结果来自桌面电脑、哪些来自模拟器，哪些已在开发板上测过。需要开发板的测试写明板型和观测方法，没有测过就明确标注。
 
-- vol4 是第一候选替补。全卷扫描把它标成全仓优先级最高的卷，concepts 和模板空白直接阻塞 vol9 的源码深读，这个理由是实打实的。但它体量大，适合在 AI 卷出第一份产物之后作为第二块领取。领取后的顺序建议从低风险的整理起步（顶层 5 篇与 vol2-modern-cpp17 子目录的命名、编号、frontmatter 归一），然后修 01 协程一文的行文，concepts 开写放最后。02 的英文补译按「中文先跑通，英文后续处理」的口径排在中文主线之后。
-- 存量长线（vol1 去 AI 味、compilation 整卷重写、vol5 Lab 脚手架补齐）保持中期波次定位，当前不领取。它们体量都在周级以上，而且在全卷状态校准之前动手，依据可能已经过时。
-- vol10 扩场是纯内容储备，109 场演讲的英中逐字稿和二创草稿已备齐，随时可以开工。它不服务被点名的方向，留在兴趣触发时领取。
-- 手写 STL 破零（vector 加 unique_ptr）的素材链最完整，将来视频线需要第一个贯穿式项目时它是现成候选。
-- cpp-reference 补卡（C++23 剩余卡和 C++26 占位）成本低，vol10 的 C++26 反射演讲材料可以直接补进去，随轮转顺手领取。
+### 让发布版本能查到教程和代码
 
-仓内的依赖关系保留两条：vol4 的 concepts 与模板补齐解锁 vol9 源码深读，vol10 的 C++26 反射演讲给 cpp-reference 补卡提供材料。这两条是仓内关系，不额外排期。
+沿用[现有 PDF 构建与发布流程][pdf]。每次课程发布都标明对应的源码版本，并给出网站、PDF 和示例代码的入口。新版发布后，读者仍能从旧发布说明打开同版 PDF，并通过固定版本标签或提交找到对应的 Markdown 和示例代码。
 
-## 近期要做的事
+## 计划范围
 
-- TinyInferCpp-Lab Stage 2 的第一个切片。Stage 2 的具体边界以仓内 roadmap 为准（正文没有取到，待核实），领取时先读 roadmap 再切。做完的标准是给出模型、环境、输入、输出与测量条件，例子可一键复现或进 CI，中文正文先行。
-- 全卷状态校准。把提交记录里可见而扫描没有覆盖的产出（boost.asio 教程 01 到 06、CPU cookbook、编译卷更新 #293、roadmap 打磨 #289）逐项核进上面的状态表，产出差异清单。做完的标准是每条状态变更都对应一个提交号或文件路径，说不清的不改。
-- 元信息纠偏（核对后做）。roadmap 上 vol3 与 compilation 的标记对调、vol5 Lab 现状标注、QUEUE 头部状态改成与正文一致。做完的标准是文档站对应页面的标记与卷的真实状态一致。#289 已经是一次 roadmap 打磨，这几件可能部分完成了，先核对再动手（待核实）。
-- cpp-reference 补卡。做完的标准是 C++23 剩余卡片补齐，C++26 建立占位并标明材料来自 vol10 的哪场演讲。
-
-待定项：
-
-- Stage 2 的领取粒度。按 Stage 整段领取，还是先切一份更小的可见产物，需要先读仓内 roadmap 再定，当前正文未取到，待核实。
-- vol4 要不要作为第二块领取，还是等 AI 卷出第一份产物后再定。
-- 全卷状态校准的时点。领取下一块工作之前先做，还是推迟到下次全卷扫描一起做。
-
-## 边界与不做的事
-
-- 本页只写方向与领取顺序，不承诺日历排期，执行细节以仓内 roadmap 与 todo 为准。
-- 设备 AI 的平台与任务选择不在本仓决定，那是设备 AI 方向领取工作之前的事，本仓只管教学面。
-- 当前不开大体量存量工程：vol1 去 AI 味、compilation 整卷重写、vol4 模板与元编程全落地、手写 STL 扩展、迷你 HTTP 服务器。它们留在波次里等后续轮次。
-- 不做仓间的合并或搬迁建议，ModernCPP 与 [aex](/projects/aex) 各守自己的定位。
-- 英文侧工作（vol4 02 截断补译、vol1 双轨清理的英文半边）按「中文先跑通，英文后续处理」的口径排在中文主线之后。
-- 全卷状态表的刷新属于校准那一步的产物，本页不单独维护一份。
+第二年集中维护核心阅读路线和上面的教学项目，不重写十卷，编译与链接卷也不再安排整卷重写。不扩展到 ESP32 或完整的 STM32F4 教程。中文内容稳定后再安排英文更新。除年度目标的截止日外，本页不设阶段日期。
 
 ## 相关链接
 
 - [项目页](/projects/tutorial-awesome-modern-cpp)
-- [GitHub 仓库](https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP)
-- [在线文档站](https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeModernCPP/)
 - [学习地图 · 语言基础](/roadmap/01-fundamentals/)
 - [中心站建设规划](/plans/central-station)
 - [路线与进行中](/todo/)
+
+[repo]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP
+[site]: https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeModernCPP/
+[baseline]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP/commit/7be720b5d5261bf948520a367b60e28858b62db7
+[engineering]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP/blob/7be720b5/documents/vol7-engineering/index.md
+[release-chapter]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP/blob/7be720b5/documents/vol7-engineering/chapter06-ci-release/03-versioning-and-release.md#L23-L26
+[patterns]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP/blob/7be720b5/documents/vol8-domains/embedded/f103/06-patterns/index.md
+[i2c]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP/blob/7be720b5/documents/vol8-domains/embedded/f103/05-i2c/index.md
+[migration]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP/blob/7be720b5/documents/vol8-domains/embedded/f103/07-f103-to-f407/index.md
+[dense]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP/blob/7be720b5/documents/vol8-domains/ai/tiny_ml/stage2/index.md
+[compilation]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP/blob/7be720b5/documents/compilation/index.md
+[os-guide]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP/blob/7be720b5/documents/vol8-domains/operating-system/index.md
+[pdf]: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeModernCPP/blob/7be720b5/.github/workflows/pdf.yml
