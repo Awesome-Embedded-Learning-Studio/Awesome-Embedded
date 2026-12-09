@@ -14,6 +14,7 @@ title: "项目规划"
 - [Tutorial_AwesomeModernCPP 规划](/plans/tutorial-awesome-modern-cpp)
 - [Tutorial_AwesomeQt 规划](/plans/tutorial-awesome-qt)
 - [C-Journey 规划](/plans/c-journey)
+- [EmbedBox 规划](/plans/embedbox)
 - [ST-Forge 规划](/plans/st-forge)
 - [PenguinLab 规划](/plans/penguin-lab)
 - [lightroot 规划](/plans/lightroot)

@@ -19,13 +19,13 @@ AELS 没有一场必须全部通过的入学考试。先找到眼下缺少的能
 
 如果工具本来就会用，可以跳过 EmbedBox，直接从语言或平台仓库开始，遇到缺口再回来补。
 
-## 我想把语言学深，而不只是会写语法
+## 我想学 C 或现代 C++
 
-[C-Journey](/projects/c-journey) 围绕 C 语言继续讲编译、链接、调试、测试和系统编程。[Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 围绕 C++ 的类型系统、资源管理、模板、并发、性能和工程实践继续深入。
+[C-Journey](/projects/c-journey) 面向第一次学编程的读者。[新版路线](/plans/c-journey)从运行第一个 C 程序讲到交付一个可测试、可复用的小型通用 C 库。[Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 是现代 C++ 主课，读者从卷一进入，再按目标选择工程实践或领域应用。
 
 两者与 EmbedBox 的分工是明确的：EmbedBox 解决“先会使用”，语言仓库解决“为了写好这门语言，需要理解到什么程度”。
 
-如果希望完整经历一次小型工程交付，可以从 [aex](/projects/aex) 及其工程项目进入。
+如果想继续练习 C++ 工程交付，可以从 [aex](/projects/aex) 及其工程项目进入。
 
 ## 我想学习系统和操作系统基本功
 

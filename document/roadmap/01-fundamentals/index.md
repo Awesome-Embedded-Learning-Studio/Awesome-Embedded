@@ -6,15 +6,15 @@ title: "工具、语言与工程基础"
 
 我们把工具一件件配到能用，接着围绕语言看它背后的机制，最后把语言知识送进一个能测试、安装、发布、交给下游消费的工程。
 
-## EmbedBox：会用为止
+## EmbedBox：练开发工具，遇到问题回来查
 
-[EmbedBox](/projects/embedbox) 帮助学习者在 EmbedBox 里跑通终端、Git、GCC、Make、CMake、GDB、交叉编译、串口、Docker 和 QEMU。我们希望学习者在这里拿到的是足以继续学习和实践的基本操作能力，至于每件工具的内部原理，这一部分不去穷尽。
+[EmbedBox](/projects/embedbox) 用同一个小程序带你练习终端、构建和调试。Windows 上可以用 WSL2，Linux 上可以直接用本机环境。想接着练嵌入式工具，再用交叉编译器生成 ARM 程序，在 QEMU 模拟器里看它的串口输出。[EmbedBox 规划](/plans/embedbox)列了各段的验收和后续去向。
 
-这些能力你已经具备的话，可以直接跳过，后面在仓库里被环境问题卡住，再回来按需查阅就行。
+如果你已经能在自己的环境里编译并运行第一个程序，可以直接进 C 或现代 C++ 主课，不必先学调试和模拟。之后遇到工具问题，再回来查对应的实验或参考篇。
 
-## C-Journey 与 ModernCPP：为语言继续深入
+## C-Journey 与 ModernCPP：分别学 C 和现代 C++
 
-[C-Journey](/projects/c-journey) 为 C 语言学习服务。编译单元、符号、链接、库、调试、测试和系统调用这些内容，我们会在“怎样写好和理解 C 程序”的上下文里重新遇到。
+[C-Journey](/projects/c-journey) 是给第一次学习编程的读者准备的 C 语言主课。[新版路线](/plans/c-journey)从搭环境和运行第一个程序开始，最后交付一个可测试、可复用的小型通用 C 库。学完想做单片机实验，可以接 ST-Forge。想继续学现代 C++，可以从下面的卷一开始。
 
 [Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 是现代 C++ 主课。即使你已经会 C 或做过嵌入式，也从[卷一](https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeModernCPP/vol1-fundamentals/)进入，熟悉的环境搭建和 C 补充可以跳过。从类型与值类别、类和模板初步往下走，再按目标选工程实践或领域应用。
 

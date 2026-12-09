@@ -10,7 +10,7 @@ AELS 的仓库不是一条只能向前走的流水线。常见顺序是先学会
 flowchart TB
     accTitle: AELS 学习关系图
     accDescr: 从 EmbedBox 进入 C 语言与现代 C++ 两条承重墙，经系统基本功进入 MCU 或嵌入式 Linux，最后汇入完整工程与产品线。
-    START["初步会用<br/>EmbedBox"] --> C["C 语言深化<br/>C-Journey"]
+    START["初步会用<br/>EmbedBox"] --> C["C 语言主课<br/>C-Journey"]
     START --> CPP["C++ 深化<br/>Tutorial_AwesomeModernCPP"]
 
     C --> SYS["系统基本功<br/>PenguinLab / Tutorial_FreeRTOS / 硬件知识"]
@@ -47,7 +47,7 @@ flowchart TB
 
 ### [工具、语言与工程基础](/roadmap/01-fundamentals/)
 
-EmbedBox 负责先会使用，C-Journey 与 ModernCPP 分别为 C 和 C++ 深入；工程项目负责把语言能力送进完整交付过程。它们会合理交叉，不按“一个知识点只能属于一个仓库”切割。
+EmbedBox 教常用工具。C-Journey 和 ModernCPP 分别是 C 与现代 C++ 的主课，读者可以在课程里边学语言边跑示例，遇到工具问题再回来查 EmbedBox。想继续练工程交付，可以选对应的工程项目。
 
 ### [MCU 实践](/roadmap/02-mcu/)
 

@@ -56,7 +56,7 @@ export const ROADMAP_BANDS: RoadmapBand[] = [
 
 export const roadmapNodes: RoadmapNode[] = [
   { id: 'E',    name: 'EmbedBox',   sub: '共同工作台 · 入口',  x: 640,  y: 58,  w: 176, h: 66, type: 'root',  badge: '01', seedStar: 4,   repo: github('EmbedBox'),   href: '/projects/embedbox/' },
-  { id: 'CJ',   name: 'C-Journey',  sub: 'C 语言承重墙',       x: 370,  y: 192, w: 152, h: 58, type: 'proj',  badge: '01', seedStar: 7,   repo: github('C-Journey'),  href: '/projects/c-journey/' },
+  { id: 'CJ',   name: 'C-Journey',  sub: 'C 语言主课',       x: 370,  y: 192, w: 152, h: 58, type: 'proj',  badge: '01', seedStar: 7,   repo: github('C-Journey'),  href: '/projects/c-journey/' },
   { id: 'TCPP', name: 'TAMCPP',     sub: '现代 C++ 承重墙',    x: 748,  y: 192, w: 160, h: 58, type: 'proj',  badge: '01', seedStar: 235, repo: github('Tutorial_AwesomeModernCPP'), href: '/projects/tutorial-awesome-modern-cpp/' },
   { id: 'ASM',  name: 'ASM',        sub: '三轨 · 规划中',      x: 1042, y: 192, w: 148, h: 58, type: 'ghost', badge: '01', seedStar: null, repo: null, href: null },
   { id: 'PL',   name: 'PenguinLab', sub: 'Linux 内核实验',     x: 148,  y: 338, w: 152, h: 58, type: 'proj',  badge: '03', seedStar: 4,   repo: github('PenguinLab'), href: '/projects/penguin-lab/' },

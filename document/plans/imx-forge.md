@@ -4,77 +4,61 @@ title: "imx-forge 规划"
 
 # imx-forge 规划
 
-## 这个仓库是什么
+[**imx-forge**][repo] 是 AELS 面向 i.MX6ULL 的嵌入式 Linux 工程工坊。以正点原子阿尔法开发板为主要平台，带读者从已有的 Linux 系统出发，学习构建、启动和调试，再把驱动、用户态应用和系统镜像做成一个能交给别人使用的项目。引导、内核和设备树都在读者实际用到它们的地方展开。
 
-imx-forge 是面向 NXP i.MX6ULL 的嵌入式 Linux 开发工坊。i.MX6ULL 是单核 Cortex-A7，没有大小核和 NPU 的干扰，适合在这里第一次打通完整的板级链路。仓库用 Docker 镜像一键搭好交叉编译环境，教程覆盖 U-Boot、内核、设备树、根文件系统（rootfs）与驱动开发，内核同时维护 NXP BSP 与主线两条轨道。2026 年 3 月建仓，v1.0.0 已在正点原子阿尔法开发板上完成 SD 卡与 eMMC 启动验证。它是[学习地图](/roadmap/)嵌入式 Linux 区的第一站，往后接 rk3588 与 h618 两个平台的横向对照。
+## 第二年目标
 
-## 现状
+到 2027 年 12 月 8 日，imx-forge 交付一套可从源码复建的 i.MX6ULL 嵌入式 Linux 系统和一组可独立跟做、也能装入同一份镜像的工程项目。读者能按同版教程构建并启动系统，选一个项目完成改动，重建镜像并复验。教程分别写明 i.MX6ULL 开发板和 QEMU 各自验证了什么，并附可复做的步骤和运行记录。
 
-本节的数字与事实来自仓库 README、仓库内 todo 路线图、路线追踪 issue #47 与组织快照，查询日期不同的地方随文标注。
+## 当前进展
 
-活跃度方面，2026-10-23 查询 GitHub 得 109 星、18 fork，开放 issue 与 PR 合并计数 11 条，最近一次推送在 2026-10-22，仓库仍在持续维护。9 月底这个合并计数是 9 条，两个月里保持增长。
+仓库内容以公开主分支的[提交 `6bddf1a`][baseline]为准。发布记录核对于 2026 年 12 月 9 日。
 
-开放条目里大半是使用者的优化建议与勘误。质量线上有 #116 作者标了高优先级的教程优化、#120 代码块无法折叠的 bug、#128 文档勘误、#118 与 #121 分别针对 kernel 章节的组织方式与站点美观和 PDF 导出、#127 侧栏布局建议、#103 全局优化总 issue。结构线上有 #54 驱动开发待做清单与 #94 七个零采购 demo 的提案。另有待评审的 PR #130，收录 WSL2 与 usbipd 两篇中文稿。
+- [v1.0.0][stable] 是已发布的系统版本，有 SD 卡和 eMMC 启动记录。后续源码标签到了 `v1.0.4`，这些标签早于当前的 Buildroot 和 QEMU 路线。仓内已把 [v1.1.0][roadmap] 列为待发版本，新项目以实际发布并验证的版本为准。
+- 主分支采用上游 U-Boot v2026.10、主线 Linux 7.2.9 和 Buildroot。Buildroot 负责生成根文件系统，也就是 Linux 启动后看到的程序、配置和目录。[Full Build][ci] 在该提交上把 QEMU 直启验证到了登录提示符，并上传了串口日志。这个结果不覆盖开发板上的 U-Boot 启动，也不代表完整外设测试已接入持续集成。
+- [`light-meter`][light-meter] 已有从光照驱动到 Qt 应用的示例和部署教程。Buildroot 的[自定义包入口][packages]仍是占位，仓内的[项目清单][todo]把应用入镜像和开机启动列为待办。
 
-版本方面，tag 已发布到 v1.0.4，从 v1.0.0 到 v1.0.4 共五个。仓库 document/release/ 目录下只有 v1.0.0.md 与 versioning-strategy.md 两份文件，v1.0.1 到 v1.0.4 有没有对应的版本说明与镜像，待核实。
+## 第二年的建设方向
 
-GitHub Releases 页面上最新一条是 2026-06-23 的整站 PDF 导出（pandoc 加 WeasyPrint 制作，见 #83），属于导出产物，不是版本说明。
+### 发布可复建的基础系统
 
-以下产品信息来自仓库 README 与 versioning-strategy.md。
+维护现有构建和启动路线，发布一份带源码标签、工具链、配置和同版教程的系统。用当次构建的串口记录说明 U-Boot、Linux 内核和第一个用户进程分别何时启动。快速入门的命令、预期输出和版本说明要能对上，旧版日志注明适用的版本。保留历史版本记录，具体发布版本号按仓内发布流程确认。
 
-- Docker 镜像预装 ARM GNU Toolchain 15.2.rel1，镜像 tag 分 latest、preview、vX.Y.Z 三类。
-- 内核轨 2026-09 起收敛为单轨：vendor（NXP BSP 6.12.3）退役，主线当前 7.2.9（2026-10-13 升级并真板实测），迁移指南与对比分析保留为教学内容，厂商补丁对比主线仍是这份教程的特色线索。
-- CI 每次提交验证 U-Boot、内核与 rootfs 的构建，用 ccache 加速。
-- 自制 rootfs 教程已于 2026-07-06 公告下架（提交 a61b828，见 #89），教程线转向 Buildroot，将来的轻量可运行镜像由组织内的 [lightroot](/projects/lightroot) 供给。
-- buildmeter 已于 2026-07-08 接入（#90），本仓以固定版本消费它。examples/ 目录下有 qt 与 light-meter 两个示例，light-meter 子目录对应 Mock light-meters 示例（#98）。
-- 文档站部署在 GitHub Pages，在线可用。许可证 MIT，主语言 C（2026-10-02 组织快照记录，当时 105 星、4 名贡献者）。
+### 让项目可以单练，也可以装进同一份镜像
 
-内容完成度方面，仓库内 todo 路线图（最后更新 2026-07-14）自报任务总量 130 项，其中 25 项工具、105 篇文档，按方向划分为 D1 环境 35、D2 工具 66、D3 示例 11、D4 生态 18，P0 档文档完成 23/29。已兑现的里程碑是 v0.5（2026-03，主线内核迁移加 QT6 交叉编译）与 v1.0.0（构建、烧录到启动的完整链路在板上验证）。
+用 Buildroot 把选定的项目做成可选软件包。每个项目都有自己的教程和验证方式，读者可以单独构建或运行它，也可以按同一份系统配置把多个项目装进镜像。需要开机启动的应用，要从镜像启动过程验证它确实起来了，不只检查文件是否存在。
 
-已交付的大块有 linux-basics 35 章、kernel/mainline 11 篇、Buildroot 12 章教程加三个构建脚本、参考索引 11 类。没动的大块同样明确，调试手册十篇与应用文档八篇对应的目录尚未建立，CMake 交叉编译相关五项也全部未做。
+首批项目选能一起使用的功能。例如沿用 `light-meter` 的光照采样，再接已有的 PWM 背光，让读者能比较手动调光和按环境光自动调光。这个例子用到的设备树、驱动接口和应用规则都可以单练，最后再合到一起。首发应用名单和具体实验改动留给仓内执行计划。
 
-todo 状态滞后于仓库实况。2026-07-14 的记录把工作流文档标为"目录未建"，而到 2026 年 8 月上旬，document/tutorial/workflow/ 下已有 3 篇，分别是 WSL2 笔记、clangd 交叉编译配置与 tasks.json 模板。这两个月的产出，包括工作流 3 篇、buildmeter 接入、Mock light-meters、v1.0.1 到 v1.0.4 的 tag 与 PDF 导出，都没有更新进 todo 的勾选状态。
+### 让读者做完一次修改和复验
 
-老路线图自己也记过偏差，旧规划路径 tutorial/ubuntu、tutorial/usage、tutorial/troubleshooting 已废弃，内容实际落在 linux-basics、flash、build、rootfs。这些记录说明 todo 需要一次校准才能继续当可信的进度来源用。
+主线从启动原版系统开始，读者从项目集中选一个，改一项配置或加一个应用，再重建镜像并对比结果。优先为这条主线整理版本、命令和排错入口。现有 QEMU 开机检查继续保留，先为所选项目补能自动重跑的应用行为检查。实物上的启动介质、外设、显示和触摸各用实际开发板记录，模拟器不替代这些验证。
 
-## 下一代方向
+工具问题可查 [EmbedBox](/projects/embedbox)。看引导程序怎样交出控制权可对照 [bootflint](https://github.com/Awesome-Embedded-Learning-Studio/bootflint)，内核机制和设备树配置分别接 [PenguinLab](/projects/penguin-lab) 与 [devtree-journey](/projects/devtree-journey)。读者在项目用到这些知识时再去补，无须先读完整仓库。
 
-方向是只做维护与版本交接，不再新开深度内容主线。这个仓库按成熟仓库对待，精力放在版本信息、镜像可用性与使用者反馈上。
+## 与 CFDesktop 的联合目标
 
-主线目标已经兑现，从构建、烧录到启动的链路在板上验证过，130 项清单的大头落在仓库里，剩余未做的集中在示例与应用两块，属于扩张而不是补缺。
+[CFDesktop](/projects/cfdesktop) 做跨平台的迷你桌面，imx-forge 提供 i.MX6ULL 上的系统、驱动、应用安装和开机启动。目标是有一份可选的桌面版镜像：开机能进首页，能打开项目页面，操作后能在板上看到驱动和应用的实际效果。显示后端和应用加载方式以 CFDesktop 重构后的方案为准。
 
-仓库已过百星，有真实读者在照 README 动手。对这部分读者来说，每个版本能用什么、在哪些组合上验证过，这类信息比新增章节更稀缺。
+基础系统和项目集合可以独立构建、运行和验证，不等桌面重构。桌面版单独验收。等 CFDesktop 新版在 i.MX6ULL 上跑通后，再确认是否把它列入本年必验。只交付基础系统和项目，也要如实标明桌面版是否就绪。
 
-主线内核与工具链都在跟上游前进，当前是主线 7.1 与工具链 15.2.rel1。上游一更新，版本说明与镜像策略就需要跟着核对，这是持续到来的维护工作量，躲不开。
+## 计划范围
 
-下面这些事方向上还没定下来，登记为待定项，等示例线有人认领或条件成熟时再定。
-
-- 示例线接不接。D3 下挂着 PROJ-001 环境监测站与 PROJ-002 图像分析仪两个大型示例项目，#94 另有七个零采购（只用板载资源）demo 的按难度分级提案，#111 提出把 level-tool 电子水平仪并入第一个项目。这几条怎么取舍，待定。
-- D2 的调试手册与 CMake 交叉编译属于排在后面的内容，什么时候补，待定。
-- #116 里提到按需录制视频的意向，将来与组织的视频线怎么分工，待定。
-
-## 近期要做的事
-
-- 做一页版本交接对表。在 document/release/ 下补 v1.0.1 到 v1.0.4 的版本说明，或者做一页汇总表，每个 tag 对应版本说明、镜像与在板上验证过的组合。做完的标志是每个 tag 都查得到这三项，查不到的那一格如实写待核实。
-- 校准 todo 状态。把 2026-07 之后的实况更新进 todo 的勾选状态，修掉"目录未建"这类过时标注。做完的标志是每条状态变更都能对应到一个提交号或文件路径。
-- 消化 issue 队列。从 #116（高优先级教程优化）与 #120（代码块折叠 bug）开始，#128 勘误随行，不另立优先级清单。做完的标志是 issue 里可复现的步骤被关闭。
-- 评审 PR #130，决定两篇中文稿（WSL2 与 usbipd）是否收录。做完的标志是 PR 合并或给出书面结论。
-
-## 边界与不做的事
-
-- imx、rk、h618 三个 forge 是三个独立产品，面向不同芯片与受众，不合并，也不抽公共模板。
-- D3、D4 的待办是候选清单，不是对外承诺。清单在而没排期，不等于荒废。
-- rootfs 不再造第二份自制方案。教程线以 Buildroot 为主，可运行镜像的轻量路线走 lightroot。
-- 设备 AI 不在本仓开新章，硬件落点在 rk-forge 的 NPU 章。
-- issue 的优先级跟提出者自己标的走，本规划不重新排序。
-- 本页不承诺日历排期，"近期"指动手的先后，不指日期。
+本年集中在 i.MX6ULL 和无板路线，不要求跑完其他 forge 的平台，也不合并仓库。课程优先改影响读者复做的内容，不重写全站，不在这里重讲通用 Linux、内核和 Qt。根文件系统继续用 Buildroot，不另造一套。imx-forge 的启动记录仍可给 Cinux 做对照，两条路线各自验收。具体章节、应用包和构建改动由 imx-forge 的[仓内待办][todo]维护。
 
 ## 相关链接
 
-- [项目目录 · imx-forge](/projects/imx-forge)
+- [imx-forge 项目页](/projects/imx-forge)
 - [学习地图 · imx-forge](/roadmap/03-linux/imx-forge)
-- [组织路线与进行中](/todo/)
-- [imx-forge GitHub 仓库](https://github.com/Awesome-Embedded-Learning-Studio/imx-forge)
-- [imx-forge 文档站](https://awesome-embedded-learning-studio.github.io/imx-forge/)
-- [路线追踪 issue #47](https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/issues/47)
-- 配套与相邻项目：[buildmeter](/projects/buildmeter)、[lightroot](/projects/lightroot)、[devtree-journey](/projects/devtree-journey)、[rk-forge](/projects/rk-forge)、[h618_forge](/projects/h618-forge)
+- [在线文档站][site]
+- [路线与进行中](/todo/)
+
+[repo]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge
+[site]: https://awesome-embedded-learning-studio.github.io/imx-forge/
+[baseline]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/commit/6bddf1a17ecc8c6be542fdc0f61a1cc8274d90bd
+[stable]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/releases/tag/v1.0.0
+[roadmap]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/blob/6bddf1a/document/todo/roadmap.md#L22-L28
+[ci]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/actions/runs/46277829666
+[light-meter]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/blob/6bddf1a/document/tutorial/project/light-meter/index.md
+[packages]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/blob/6bddf1a/rootfs/buildroot/Config.in
+[todo]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/blob/main/document/todo/todo.md
