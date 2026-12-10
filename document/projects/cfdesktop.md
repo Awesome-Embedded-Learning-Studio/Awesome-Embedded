@@ -28,7 +28,7 @@ title: "CFDesktop"
 
 ## 与 AELS 的关系
 
-属于产品线「CF 桌面生态」分组的产品主体：消费 [QuarkWidgets](/projects/quark-widgets) 与 [aex](/projects/aex)；原 CFDeskit 的应用集与 CF-Gallery 的壁纸资源包已并进本仓；部署与真板验收依托 [imx-forge](/projects/imx-forge)、[rk-forge](/projects/rk-forge) 提供的 Linux 平台。
+属于产品线「CF 桌面生态」分组的产品主体：使用 [QuarkWidgets](/projects/quark-widgets)。原同名 aex 基础库、原 CFDeskit 的应用集和 CF-Gallery 的壁纸资源包已并入本仓；原基础库与现在的 [aex](/projects/aex) 是两条线。部署与真板验收依托 [imx-forge](/projects/imx-forge)、[rk-forge](/projects/rk-forge) 提供的 Linux 平台。
 
 ## 链接
 

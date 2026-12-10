@@ -6,47 +6,41 @@ title: "工具、语言与工程基础"
 
 我们把工具一件件配到能用，接着围绕语言看它背后的机制，最后把语言知识送进一个能测试、安装、发布、交给下游消费的工程。
 
-## EmbedBox：会用为止
+## EmbedBox：练开发工具，遇到问题回来查
 
-[EmbedBox](/projects/embedbox) 帮助学习者在 EmbedBox 里跑通终端、Git、GCC、Make、CMake、GDB、交叉编译、串口、Docker 和 QEMU。我们希望学习者在这里拿到的是足以继续学习和实践的基本操作能力，至于每件工具的内部原理，这一部分不去穷尽。
+[EmbedBox](/projects/embedbox) 用同一个小程序带你练习终端、构建和调试。Windows 上可以用 WSL2，Linux 上可以直接用本机环境。想接着练嵌入式工具，再用交叉编译器生成 ARM 程序，在 QEMU 模拟器里看它的串口输出。[EmbedBox 规划](/plans/embedbox)列了各段的验收和后续去向。
 
-这些能力你已经具备的话，可以直接跳过，后面在仓库里被环境问题卡住，再回来按需查阅就行。
+如果你已经能在自己的环境里编译并运行第一个程序，可以直接进 C 或现代 C++ 主课，不必先学调试和模拟。之后遇到工具问题，再回来查对应的实验或参考篇。
 
-## C-Journey 与 ModernCPP：为语言继续深入
+## C-Journey 与 ModernCPP：分别学 C 和现代 C++
 
-[C-Journey](/projects/c-journey) 为 C 语言学习服务。编译单元、符号、链接、库、调试、测试和系统调用这些内容，我们会在“怎样写好和理解 C 程序”的上下文里重新遇到。
+[C-Journey](/projects/c-journey) 是给第一次学习编程的读者准备的 C 语言主课。[新版路线](/plans/c-journey)计划从搭环境和运行第一个程序讲到交付一个可测试、可复用的小型 C 库。新版内容尚未合入主线，当前的跟学入口见项目页。学会把多个 C 文件编译并链接成一个程序后，就可以用 [ST-Forge 的点灯模板](/roadmap/02-mcu/st-forge)练习固件构建，不必等到做完 C 库。想学现代 C++，可以接下面的卷一。
 
-[Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 为 C++ 学习服务。名称修饰、模板实例化、ODR、ABI、资源管理、并发、性能和工程构建，我们沿着现代 C++ 的语言模型和领域实践继续往深走。
+[Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 是现代 C++ 主课。即使你已经会 C 或做过嵌入式，也从[卷一](https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeModernCPP/vol1-fundamentals/)进入，熟悉的环境搭建和 C 补充可以跳过。从类型与值类别、类和模板初步往下走，再按目标选工程实践或领域应用。
 
-所以仓库之间存在内容交叉是正常的。同一个工具，在三个仓库里干的活不一样：EmbedBox 里会用就行，C-Journey 里要懂它和链接的关系，ModernCPP 里要懂它和构建的关系。
+学过现代 C++ 的基础后，可以按目标选下一步：跟 [F103 教程](/roadmap/02-mcu/)写单片机应用，从 [Cinux-Book](/roadmap/04-specialty/)学操作系统实现，或选下面的工程项目练构建与交付。遇到工具问题再回 EmbedBox 查。
 
 ## 工程桥梁：完整做完一件事
 
-共同工程方法由 [aex](/projects/aex) 来讲，具体的项目我们放在独立仓库里：
+想通过示例学 C++ 工程实践，可以从 [aex 的视频和共享基础库](/projects/aex)入手。配置文件和内存专题各自在独立仓库里维护。aex 可以选用已有的研究案例，不要求专题仓交付统一的项目：
 
-- [SimpleIniParser](/projects/tutorial-cpp-simple-ini-parser)：从明确的 INI 子集出发，建立错误模型、正反测试、安装、版本和真实消费。
-- [anatomy_memory](/projects/anatomy-memory)：从不变量、sanitizer 和并发检查入手，证明正确，再严谨讨论性能。
-- [bareline](/projects/bareline)：把无堆、无异常、静态分派、Host 测试和交叉编译带入 MCU。
+- [SimpleIniParser](/projects/tutorial-cpp-simple-ini-parser)：用现有解析器和视频学怎样读取 INI 配置文件。想继续研究，可以用小样例比较不同实现处理重复键的方式。
+- [anatomy_memory](/projects/anatomy-memory)：用现有分配器和内存池观察内存如何分配、回收与复用。需要比较性能时，再看测试条件和结果。
+- [bareline](/projects/bareline)：用一个串口 shell 练无堆、无异常的 MCU 工程。相关组件计划迁入 [libestdx](/projects/libestdx)。
 - [CFBox](/projects/cfbox)：在 Linux userspace 中处理 POSIX 行为、差分测试、rootfs、QEMU 与真板交付。
 
 这些项目不是所有人的统一必修课。我们把它们搭成从语言基础进入系统或嵌入式实践的不同桥梁。
 
 ## 按需补充的基础知识
 
-- [PenguinLab](/projects/penguin-lab)：Linux 内核、系统编程和调试机制。
-- [Tutorial_FreeRTOS](/projects/tutorial-freertos)：任务、队列、同步和调度等通用 RTOS 语义。
+- [PenguinLab](/projects/penguin-lab)：以 Linux 为例学操作系统基础，也可按问题查内核和驱动研究。
+- [RTOSHub](/projects/rtoshub)：在电脑上学任务、队列、同步和调度。新版计划提供 FreeRTOS 和 RT-Thread 两条独立课程。
 - [Tutorial_AwesomeHardware](/projects/tutorial-awesome-hardware)：电源、电路、器件、接口和板级调试知识。
 - [Tutorial_AwesomeQt](/projects/tutorial-awesome-qt)：Qt 6 与 GUI 应用开发。
-- [ZerOS](/projects/zeros)：用 C++23 在 Cortex-M3 上从零实现一个裸机 RTOS 的教学专题。
+- [ZerOS](/projects/zeros)：AELS 自主维护的 C++23 裸机实时操作系统，适合按需研究任务切换和定时器的实现。
 
 这些内容你可以在进入平台前学，也可以在 ST-Forge、imx-forge 或 rk-forge 中遇到真实问题后再回来补。
 
-## 什么时候可以进入平台实践
+## 按手头的任务进入平台实践
 
-我们不拿“学完整座仓库”当标准，看的是眼前的任务你能不能独立完成：
-
-- 能使用基本命令行、Git、编译器、构建系统和调试工具。
-- 能读写目标仓库需要的 C 或 C++。
-- 知道遇到语言、系统或硬件缺口时去哪里补。
-
-这几条能满足，你就可以进入 [MCU 实践](/roadmap/02-mcu/) 或 [嵌入式 Linux 实践](/roadmap/03-linux/)。
+你可以直接挑一个 [MCU 实验](/roadmap/02-mcu/) 或从 [嵌入式 Linux 实践](/roadmap/03-linux/) 选一块板。工具和语言要求看具体实验：例如要改一段 STM32 示例，就查怎样编译和调试那段 C 代码。如果实验用到了你还不熟悉的工具或语言知识，再回本页找对应资料。

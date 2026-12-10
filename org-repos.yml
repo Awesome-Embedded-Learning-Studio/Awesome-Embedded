@@ -24,7 +24,6 @@ repos:
   - url: https://github.com/Awesome-Embedded-Learning-Studio/aex
   - url: https://github.com/Awesome-Embedded-Learning-Studio/CFDesktop
   - url: https://github.com/Awesome-Embedded-Learning-Studio/micro-forge
-  - url: https://github.com/Awesome-Embedded-Learning-Studio/edgecv
   - url: https://github.com/Awesome-Embedded-Learning-Studio/bareline
   - url: https://github.com/Awesome-Embedded-Learning-Studio/ST-Forge
   - url: https://github.com/Awesome-Embedded-Learning-Studio/rk-forge
@@ -32,12 +31,11 @@ repos:
   - url: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_cpp_SimpleIniParser
   - url: https://github.com/Awesome-Embedded-Learning-Studio/BareMetal-Drivers
   - url: https://github.com/Awesome-Embedded-Learning-Studio/EmbedBox
-  - url: https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_FreeRTOS
+  - url: https://github.com/Awesome-Embedded-Learning-Studio/RTOSHub
   - url: https://github.com/Awesome-Embedded-Learning-Studio/Cinux
   - url: https://github.com/Awesome-Embedded-Learning-Studio/Cinux-Book
   - url: https://github.com/Awesome-Embedded-Learning-Studio/lightroot
   - url: https://github.com/Awesome-Embedded-Learning-Studio/buildmeter
-  - url: https://github.com/Awesome-Embedded-Learning-Studio/h618_forge
   - url: https://github.com/Awesome-Embedded-Learning-Studio/devtree-journey
   - url: https://github.com/Awesome-Embedded-Learning-Studio/ZerOS
   - url: https://github.com/Awesome-Embedded-Learning-Studio/libestdx

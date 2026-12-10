@@ -4,45 +4,65 @@ title: "ST-Forge 规划"
 
 # ST-Forge 规划
 
-## 这个仓库是什么
+[ST-Forge][repo] 是组织的单片机实践主课。读者在 STM32F103C8T6 Blue Pill 开发板上用 C 学习 Cortex-M3 处理器怎样运行程序，再用这些知识控制芯片上的外设。讲运行时机制时，可以用 C++ 对照，主课仍用 C。
 
-ST-Forge 是面向 STM32 学习者的开源课程仓。2026-10-24 起课程主轴定为 Cortex-M3 处理器架构，教学板是 STM32F103C8T6 Blue Pill（一块常见的低成本入门板）。叙事立场从"怎么点灯"换成"这颗处理器为什么这样工作"：外设从课程主体降级为架构的应用案例，读者学完带走的是换一颗 Cortex-M 芯片也成立的知识。
+## 第二年目标
 
-课程路线 P0 到 P9 十段：序章与工具链，处理器本体（寄存器组、流水线、指令集），内存系统（内存映射、总线矩阵、位带），异常与中断（硬件压栈、尾链、NVIC），启动与时钟（启动文件逐行、时钟树），链接与运行时（链接脚本、程序的内存形象），调试系统（SWD、断点的实现、周期计数器），外设即架构案例，RTOS 的架构视角（PendSV 与上下文切换），收官项目。ARM 汇编的读与写织在架构线里，目标是读得懂反汇编与启动文件、写得出小段函数，不用汇编写程序。
+到 2027 年 12 月 8 日，读者能用 C 在 STM32F103 上理解 Cortex-M3 怎样执行程序、访问内存和处理中断，并能查阅手册、配置和验证常见外设，完成基本的单片机控制。
 
-验证分三层，每个实验标注走到了哪层：电脑上的纯逻辑验证、micro-forge 模拟器仿真、真板实测。配套模拟由 [micro-forge](/plans/micro-forge) 承担，已支持 Cortex-M3 启动、NVIC、SysTick、RCC、GPIO、USART1、TIM2、AFIO、EXTI 的仿真与追踪。
+## 当前进展
 
-## 现状
+ST-Forge 公开 `main` 的[提交 `3011ae1`][baseline] 已包含[点灯模板 `project/0_template`][template]。读者可以从这个最小工程入手，了解固件怎样构建。仓库也已有 Windows 和 WSL（Windows 上的 Linux 环境）教程。README 中计划整理的 `examples/00_blink_cmake` 与现有模板是两个路径，课程章节和配套实验仍在建设。
 
-本节的数字与事实来自仓库 README 与组织快照，查询日期随文标注。
+## 年度安排
 
-2026-10-02 的组织快照记录 2 星、1 fork、MIT 许可，贡献者 3 人，仓库开源未归档。仓库自带 VitePress 文档站，GitHub Pages 站在线。
+### 前半年：理解芯片怎样工作
 
-仓库现有可继承的资产：环境搭建教程十四篇（Windows 与 WSL 双线）、一个可编译的 blink 工程（整理为黄金模板 examples/00_blink_cmake 仍在待办）、micro-forge 的模拟支持如上。2026-10-22 清点时仓库顶层还没有 examples/ 目录，firmware/ 公共底座未建。
+读者从点灯模板入手，构建固件并观察程序运行。学完这一阶段，读者能结合 C 源码和调试时看到的状态，说明 Cortex-M3 怎样执行指令和读写内存，以及遇到中断时怎样转去执行处理程序，再回到原来的程序。
 
-## 下一代方向
+### 后半年：配置常见外设，验证通信
 
-2026-07 定稿的课程矩阵是 P0 到 P7 八阶段，主轴是外设训练。2026-10-24 起课程重开为 P0 到 P9 架构主轴版：已验证的资产（环境教程、黄金模板、模拟器支持）直接继承，课程矩阵与路线文档按新方向改写，旧版矩阵被取代。
+读者用前半年学到的芯片知识读参考手册，找到控制外设的寄存器，按手册配置外设，再观察配置是否生效。遇到通信任务时，读者还要查协议资料，弄清设备怎样交换数据，并验证通信结果。
 
-第一件事仍是黄金模板归位，它是后续所有章节复制起步的源头，没跑通之前新课程没有可复现的起点。
+到年底，读者应能从一个基本的单片机控制需求出发，独立查资料、写 C 程序并验证结果，说明为什么这样配置，以及实际结果是否符合预期。总站按读者能完成的任务验收。具体章节、协议和实验由 ST-Forge 仓库维护，可以随教学进展调整，年度目标不指定统一的结课项目。
 
-## 近期要做的事
+## 电脑和浏览器里的模拟实验
 
-- 把 examples/00_blink_cmake 黄金模板整理进仓库并配正文，编译、烧录、观察各步写明板子与工具版本。做完的标志是 examples/ 目录出现在仓库里。
-- 按架构主轴重写课程矩阵与路线文档，替换 P0 到 P7 旧版。
-- P0 序章先行：环境篇收编加黄金模板正文，作为新主轴的第一批章节。
+本年度由 [micro-forge][micro] 为课程配套电脑本地和浏览器模拟。本地计划用 ARM GCC 构建 ST-Forge 固件，核对 micro-forge 能运行哪些实验，并记录实际观察到的行为。浏览器端计划让暂时没有开发板的读者运行已适配的实验。ST-Forge 决定实验并负责教程和示例，micro-forge 负责模拟运行。首批网页实验和接入方式由两个项目共同确认。
 
-## 边界与不做的事
+我们为每个实验注明实际做到哪一步：在普通电脑上测试不依赖芯片的程序逻辑，在模拟器中验证已支持的芯片行为，或者在开发板上实测。模拟通过只记为模拟通过。实际电平、板级时序和功耗仍需在开发板上测量。
 
-- 模拟通过不写成硬件通过。micro-forge 还没实现的外设（ADC、DMA、I2C、SPI、真实 Flash 擦写）不能标记成仿真通过，这些留给真板。
-- 课程主线语言是 C，运行时机制带 C++ 对照，C++ 本身不是这门课的主线。
-- 外设不养生产驱动：成熟可复用的驱动资产进 BareMetal-Drivers，课程里只做架构验证。
-- 本页不承诺日历排期，"近期"指动手的先后，不指日期。
+## 驱动归并
+
+[BareMetal-Drivers][drivers] 的通用 C 器件和协议驱动后续并入 ST-Forge。通用模块要能独立构建、测试和引用，不依赖 STM32 HAL（厂商硬件抽象库）或板级寄存器。引脚、时钟和具体控制器留在平台适配层。教学例程负责讲寄存器和外设怎样工作，不再单独维护一套通用驱动。
+
+迁移时，我们会选一个常见器件验证这种分工，用同一份驱动在电脑上通过模拟总线检查收发和错误处理，再接 STM32 后端在 Blue Pill 上实测。电脑上的结果不能证明驱动支持其他 MCU。等新仓里的资产、测试和读者入口都可用，再退役旧仓。迁移期间保留原入口，不预定删除日期。具体器件和迁移顺序由 ST-Forge 仓库安排。
+
+[bareline][bareline] 的 C++ 串口命令行组件及配套测试和示例计划并入 [libestdx][libestdx]。新版本通过迁移验收并能独立跟做前，读者仍可使用旧入口。串口命令行不是 ST-Forge C 主课的依赖。两个旧仓的迁移均不另设年度交付。
+
+## 从哪来，学完往哪走
+
+读者在 [C-Journey][c-journey] 学过多文件构建和链接后，可以从 ST-Forge 的点灯模板入门。想在同一款芯片上用现代 C++ 写应用，可以对照 [ModernCPP 的 F103 教程][moderncpp]。
+
+想了解实时操作系统如何实现，可以去 [ZerOS][zeros]。想学习引导程序和固件更新，可以去 [bootflint][bootflint]。读者可以按需接续，这两项不计入 ST-Forge 的年度验收。
 
 ## 相关链接
 
-- [项目目录 · ST-Forge](/projects/st-forge)
-- [micro-forge 规划](/plans/micro-forge)，模拟验证配套
-- [学习地图 · MCU 实践](/roadmap/02-mcu/)
-- [组织路线与进行中](/todo/)
-- [ST-Forge GitHub 仓库](https://github.com/Awesome-Embedded-Learning-Studio/ST-Forge)
+- [ST-Forge 项目页][project]
+- [学习地图 · MCU 实践][roadmap]
+- [组织路线与进行中][todo]
+
+[repo]: https://github.com/Awesome-Embedded-Learning-Studio/ST-Forge
+[baseline]: https://github.com/Awesome-Embedded-Learning-Studio/ST-Forge/commit/3011ae1505c192b68ec25edfabcd9d6ee6de0a43
+[template]: https://github.com/Awesome-Embedded-Learning-Studio/ST-Forge/tree/3011ae1505c192b68ec25edfabcd9d6ee6de0a43/project/0_template
+[micro]: /projects/micro-forge
+[drivers]: /projects/baremetal-drivers
+[bareline]: /projects/bareline
+[libestdx]: /projects/libestdx
+[c-journey]: /plans/c-journey
+[moderncpp]: https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeModernCPP/vol8-domains/embedded/f103/
+[zeros]: /projects/zeros
+[bootflint]: https://github.com/Awesome-Embedded-Learning-Studio/bootflint
+[project]: /projects/st-forge
+[roadmap]: /roadmap/02-mcu/
+[todo]: /todo/

@@ -6,30 +6,27 @@ title: "imx-forge · i.MX6ULL"
 
 > 仓库定位与验证入口见 [项目目录 · imx-forge](/projects/imx-forge)。
 
-仓库已发布，进入成熟晚期。我们在这页只把规划收短、把定位说清，深度内容留在 imx-forge 自己的文档站和 issue 里，本站链出去，不复制。
-
 ## 定位
 
-我们把它定位为嵌入式 Linux 的成熟入门工坊。i.MX6ULL 是单核 Cortex-A7，没有大小核和 NPU 干扰，资料充足，适合在这里第一次打通完整板级链路。
+imx-forge 是 AELS 的嵌入式 Linux 入门主线和工程工坊。i.MX6ULL 是单核 Cortex-A7，适合第一次完整练习从系统启动到驱动和应用。这里列读者的入口，细节留在仓库自己的教程里。
 
-几个关键定位点：
+## 学习入口
 
-- **全链路打透**：U-Boot、Kernel、设备树、Rootfs、驱动、Buildroot 一条龙。
-- **内核轨的收敛**：我们曾以 NXP BSP 6.12.3 对比 Mainline 的双轨构建为招牌，2026 年 9 月起内核全面切到上游主线，收敛为 Mainline 单轨（当前 v7.2.9，2026-10-13 升级并真板实测），NXP 的 vendor 内核轨正式退役，仓库不再构建维护它，旧 vendor 内核内容只留参考引用，迁移经验仍作为教学内容保留。我们在别家 forge 里没见到把厂商 BSP 与主线的差异做成显式教学线索的，迁移指南和对比分析仍然在，这是 imx-forge 主打的差异。
-- **Buildroot**：学习路线用 Buildroot 当载体，不碰 Yocto。
-- **Docker 加 WSL2**：开发环境开箱即用，Windows 用户走 WSL2（Linux 开发在 Windows 上的正路，不用双系统）。
+你可以用已验证的版本试跑系统，读串口日志直到看到登录提示符。手里有板时，可以用 U-Boot（引导程序）装载内核与设备树，分辨引导、内核和第一个用户进程的日志。没有板时，可以用 QEMU 直启内核。主分支有[直启到登录提示符的记录][qemu-record]。直启没有运行 U-Boot，需要对照板上日志才能看到引导过程。
 
-## 当前交付范围
+接着构建内核，用 Buildroot 生成根文件系统（Linux 启动后要用的程序、配置和目录），再从设备树和驱动接到用户态的监测、控制或诊断应用。想了解图形应用怎样取得输入、显示窗口，可以用 X11 和 Wayland 对照应用与显示系统的分工，不用把它们部署到板上。
 
-我们把路线的完整 checklist 持续维护在 [issue #47](https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/issues/47)，当前主要覆盖四块：
+项目练习的目标是选一个能独立跟做的项目，改一项配置或应用行为，再重建镜像，对照改动前后的结果。现有的[光照计示例][light-meter]可以用来学驱动、Qt 应用和部署。用 Buildroot 把多个项目装进同一份镜像还在建设，选实验前可查[当前进展][plan]和[仓内待办][todo]。
 
-- **系统工程闭环**：板子上手、首次启动、启动介质选择、安全烧录、从空仓库到完整构建、主线内核构建、patch 工作流、常见构建失败排查。
-- **rootfs 与用户空间**：BusyBox rootfs 扩展、init 流程、设备管理、网络、overlay、内核模块部署和 NFS 开发流。
-- **应用开发与部署**：C / CMake 交叉编译、应用部署规范、rootfs overlay 与 NFS 两种部署、板端调试。
-- **系统调试**：U-Boot、串口、网络启动、kernel panic、DTB、rootfs、NFS/TFTP 与模块加载问题。
+开发环境可以选 Docker，Windows 可用 WSL2。当前构建路线维护上游版本。掌握启动流程后，可以对照 NXP 的历史 U-Boot 与 Linux 源码，看看厂商版本把板级支持写在哪里。想比较 Linux 和自研内核的启动过程，可以用同一块开发板上的 Linux 启动记录对照 [Cinux 的 i.MX6ULL 路线](/roadmap/04-specialty/#开发板上的-cinux)。
 
 ## 链接
 
 - [imx-forge 文档站](https://awesome-embedded-learning-studio.github.io/imx-forge/)
 - [issue #47 路线追踪](https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/issues/47)
 - [Discussion：长期规划与社区需求](https://github.com/orgs/Awesome-Embedded-Learning-Studio/discussions/1)
+
+[qemu-record]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/actions/runs/46277829666
+[light-meter]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/blob/6bddf1a/document/tutorial/project/light-meter/index.md
+[plan]: /plans/imx-forge#当前进展
+[todo]: https://github.com/Awesome-Embedded-Learning-Studio/imx-forge/blob/main/document/todo/todo.md

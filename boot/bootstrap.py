@@ -45,16 +45,16 @@ EXIT_OK, EXIT_USAGE, EXIT_GIT, EXIT_CONFIG = 0, 1, 2, 3
 CORE_REPOS = ["EmbedBox", "C-Journey"]
 
 # Pillar -> repo short-names. Short-names MUST match the url tail in
-# org-repos.yml exactly (case-sensitive: ST-Forge, h618_forge, aex).
+# org-repos.yml exactly (case-sensitive: ST-Forge, aex).
 # Private repos (eai, aels-standard, bootflint) stay unlisted: plain https
 # clone cannot see them. Append a repo here only after it goes public and is
 # registered in org-repos.yml.
 TRACKS = {
-    "fundamentals": ["EmbedBox", "C-Journey", "Tutorial_FreeRTOS", "PenguinLab",
+    "fundamentals": ["EmbedBox", "C-Journey", "RTOSHub", "PenguinLab",
                      "Tutorial_AwesomeHardware", "Tutorial_AwesomeQt",
                      "Tutorial_AwesomeModernCPP"],
     "mcu":          ["ST-Forge", "BareMetal-Drivers", "micro-forge", "libestdx"],
-    "linux":        ["imx-forge", "rk-forge", "h618_forge", "CFBox", "lightroot",
+    "linux":        ["imx-forge", "rk-forge", "CFBox", "lightroot",
                      "buildmeter", "devtree-journey"],
     "specialty":    ["Cinux", "Cinux-Book", "ZerOS", "aex", "bareline"],
 }
@@ -200,7 +200,7 @@ def print_map(dest: Path) -> None:
     print("                   → 已克隆,从这里开始")
     print("  P1 · 单片机      ST-Forge(STM32F1) · micro-forge · libestdx(MCU 库)")
     print(f"                   → python boot/bootstrap.py --dest {d} --track mcu")
-    print("  P2 · 嵌入式Linux imx-forge → rk-forge → h618_forge(横向参考)")
+    print("  P2 · 嵌入式Linux imx-forge / rk-forge（按手头的板卡选入口）")
     print("                   + devtree-journey(设备树)")
     print(f"                   → python boot/bootstrap.py --dest {d} --track linux")
     print("  专题 · 手搓系列   Cinux(X64 OS) / Cinux-Book / ZerOS(RTOS) / aex / bareline")

@@ -33,6 +33,8 @@ export interface AelsProject<L extends ProjectLane = ProjectLane> {
   description: string
   evidence: string
   relations: string[]
+  /** 本仓 TODO 页在仓库里的路径，不填默认根目录 TODO.md。各仓的文档目录不统一，所以按仓配 */
+  todo?: string
 }
 
 export interface LaneGroup<L extends ProjectLane = ProjectLane> {
@@ -78,7 +80,7 @@ export const laneGroups: { [L in ProjectLane]: LaneGroup<L>[] } = {
     {
       id: 'mcu-practice',
       title: 'MCU 实践',
-      description: '从 STM32 裸机寄存器到 FreeRTOS 综合工程的 MCU 建设主线。',
+      description: '围绕 STM32 的处理器架构、外设控制与通信开展单片机实践。',
     },
     {
       id: 'linux-practice',
@@ -132,10 +134,10 @@ export const projects: AelsProject[] = [
     kind: '入门教程',
     domains: ['工具', '嵌入式'],
     stage: 'verifiable',
-    position: '先学会使用终端、Git、GCC、CMake、GDB、交叉编译和常用开发环境。',
-    description: 'AELS 的初步入门层：建立足够开始实践的工具能力，不垄断这些工具背后的深入知识。',
-    evidence: '教程站可构建；具体工具细节可在后续语言与系统仓库中继续深化。',
-    relations: ['可继续进入 C-Journey 或 Tutorial_AwesomeModernCPP', '也可在具备所需语言能力后进入平台工坊'],
+    position: 'AELS 的工具实训课，给学习者练习开发调试环境，也供各仓读者查工具问题。',
+    description: '用同一个小程序练习本地构建和调试，再交叉编译，在 QEMU 里观察串口输出。',
+    evidence: '公开主线已有贯穿实验，持续集成配置了 Ubuntu 上的命令核对和实验重跑。',
+    relations: ['能编译运行小程序后可接 C-Journey 或 Tutorial_AwesomeModernCPP', '无板实验接 ST-Forge，按 imx-forge 的环境要求选学 Linux 工具'],
   },
   {
     name: 'C-Journey',
@@ -144,12 +146,12 @@ export const projects: AelsProject[] = [
     lane: 'learning',
     group: 'tools-language',
     kind: '语言教程',
-    domains: ['C', '系统编程'],
-    stage: 'delivered',
-    position: '围绕 C 语言逐步深入编译、链接、调试、测试和系统编程。',
-    description: 'C 语言承重墙；学习者达到具体平台所需程度后即可进入实践，不要求一次学完整仓库。',
-    evidence: '主体课程、示例和持续集成已经形成。',
-    relations: ['为 ST-Forge 和嵌入式 Linux 实践提供 C 能力', '与 EmbedBox 是深度递进而非内容互斥'],
+    domains: ['C', '编程入门'],
+    stage: 'building',
+    position: 'AELS 的 C 语言主课，主要面向第一次学习编程的大学生。',
+    description: '新版从运行第一个程序讲到交付一个可测试、可复用的小型通用 C 库。',
+    evidence: '新版分支已有八个单元和配套示例，结课样例已完成构建和测试验证。新版尚未合入主线。',
+    relations: ['遇到工具问题可查 EmbedBox', '想继续学单片机可接 ST-Forge，想学现代 C++ 可接 Tutorial_AwesomeModernCPP'],
   },
   {
     name: 'Tutorial_AwesomeModernCPP',
@@ -171,13 +173,13 @@ export const projects: AelsProject[] = [
     repo: github('aex'),
     lane: 'learning',
     group: 'cpp-engineering',
-    kind: '工程方法 Hub',
+    kind: '视频站与基础库',
     domains: ['C++', '工程交付', '基础库'],
     stage: 'building',
-    position: '《现代 C++ 工程实践》的配套仓：把库本身做成可以接入的产品，工程做法通过视频与文档讲出来。',
-    description: '原 engineering_cpp 改名而来；C++ 基础库与工程实践教学合在一个仓里，边做边讲。',
-    evidence: 'CMake INTERFACE 库已有构建、测试与文档目录；视频系列连载中。',
-    relations: ['通过 submodule 挂 SimpleIniParser 与 anatomy_memory 两个 spoke', '被 QuarkWidgets 等产品组件消费'],
+    position: 'AELS 的视频站与共享 C++ 基础库分发入口，第二年视频以 C++ 为主。',
+    description: '按各仓的真实需求做可跟做的视频项目，适合跨仓复用的代码可整理进基础库。',
+    evidence: '已有库的构建、测试和接入说明，以及 C++ 视频合集入口。',
+    relations: ['ModernCPP 继续负责语言主课', '其他主题视频暂留各仓，各仓按需接入基础库'],
   },
   {
     name: 'Tutorial_cpp_SimpleIniParser',
@@ -188,10 +190,10 @@ export const projects: AelsProject[] = [
     kind: '工程实践',
     domains: ['C++', '库设计'],
     stage: 'building',
-    position: '用一个边界明确的小型库完整经历规格、错误模型、测试、安装、版本和下游消费。',
-    description: '演示“小工程怎样做对”，不追求成为功能最强的 INI 库。',
-    evidence: '已有课程与代码基础；新的工程闭环正在小步重构。',
-    relations: ['由 aex 组织', '计划交付库、ini-check 工具与真实消费者'],
+    position: '从 INI 入手，研究配置文件的格式约定和不同解析器的行为。',
+    description: '保留现有工程教程，按问题整理资料、代码对照和可复跑的小例子。',
+    evidence: '已有解析器代码与配套视频教程。',
+    relations: ['aex 可选用已完成的研究案例'],
   },
 
   {
@@ -203,10 +205,10 @@ export const projects: AelsProject[] = [
     kind: '高阶工程实验',
     domains: ['C++', '内存管理'],
     stage: 'building',
-    position: '先证明内存池正确，再严谨讨论性能、缓存和 benchmark。',
-    description: '以所有权、不变量、对齐、并发检查和测量方法为核心的高阶工程实验。',
-    evidence: '已有实现和测试；完整 sanitizer、CI 与严格基准仍需补齐。',
-    relations: ['由 aex 组织', '不预设“必然比 malloc 快”的结论'],
+    position: '从内存池和分配器出发，研究内存管理的正确性和性能取舍。',
+    description: '按具体问题对照论文、源码、讨论和小实验，注明负载和测量条件。',
+    evidence: '已有内存池实现与配套视频教程。',
+    relations: ['aex 可选用已完成的研究案例'],
   },
   {
     name: 'PenguinLab',
@@ -214,27 +216,27 @@ export const projects: AelsProject[] = [
     repo: github('PenguinLab'),
     lane: 'learning',
     group: 'systems-fundamentals',
-    kind: '系统实验室',
-    domains: ['Linux', '内核'],
+    kind: '操作系统研究',
+    domains: ['Linux', '操作系统'],
     stage: 'building',
-    position: '用 QEMU 观察 Linux 内核、系统编程与调试机制，可先学也可在板级实践中按需回补。',
-    description: '系统基本功承重墙，目标是把知识陈述变成可运行、可观察的实验。',
-    evidence: '已有多层知识图谱、笔记与实验资产；下一阶段需要加强执行验证与路线清晰度。',
-    relations: ['为 imx-forge 与 rk-forge 提供通用 Linux 深度', '不是进入具体开发板的强制门禁'],
+    position: '以 Linux 为例学操作系统基础，再按问题选读研究专题。',
+    description: '研究内核机制、驱动与 Linux 上游进展，也关注 Windows 等系统的历史和机制。',
+    evidence: '已有实验环境教程、内核与驱动材料和 QEMU 示例记录，基础路线和首批专题待整理。',
+    relations: ['可独立学习，也可为 imx-forge 和 rk-forge 的内核与驱动问题提供参照', '为 Cinux 提供操作系统设计对照'],
   },
   {
-    name: 'Tutorial_FreeRTOS',
-    slug: 'tutorial-freertos',
-    repo: github('Tutorial_FreeRTOS'),
+    name: 'RTOSHub',
+    slug: 'rtoshub',
+    repo: github('RTOSHub'),
     lane: 'learning',
     group: 'systems-fundamentals',
     kind: '系统教程',
     domains: ['RTOS', 'C'],
     stage: 'building',
-    position: '在 Host 上学习任务、队列、同步等 RTOS 语义，再到具体 MCU 处理平台差异。',
-    description: '通用 RTOS 知识补充，不把主机模拟结论冒充真板时序结论。',
-    evidence: '已有 Host 可运行示例；代码级 CI 验证仍需加强。',
-    relations: ['为 ST-Forge 的 FreeRTOS 内容提供概念补充', 'Host 模拟不替代真板验收'],
+    position: 'AELS 的实时操作系统教程，在电脑上学习任务、队列、同步和调度。',
+    description: '新版计划重写 FreeRTOS 和 RT-Thread 两条课程，读者可任选一条完成项目。',
+    evidence: '已有 FreeRTOS 的电脑端示例和 RT-Thread 对照材料。',
+    relations: ['为 ST-Forge 的相关章节提供概念补充', '想看内核实现可独立选读 ZerOS'],
   },
 
   {
@@ -246,7 +248,7 @@ export const projects: AelsProject[] = [
     kind: '硬件教程',
     domains: ['硬件', '板级调试'],
     stage: 'building',
-    position: '在真实板级问题出现时补充电源、电路、器件、接口和读手册能力。',
+    position: '硬件学习笔记，首批 MCU 内容在电脑上对照原理图和数据手册。',
     description: '嵌入式硬件知识补充；现有内容以电源电子为主，MCU 硬件部分仍在生长。',
     evidence: '电源与功率变换内容已经形成；MCU 方向目前只建立了初步入口。',
     relations: ['可伴随 ST-Forge 和 Linux 开发板实践按需学习'],
@@ -255,6 +257,7 @@ export const projects: AelsProject[] = [
     name: 'ST-Forge',
     slug: 'st-forge',
     repo: github('ST-Forge'),
+    todo: 'documentations/todo/README.md',
     lane: 'learning',
     group: 'mcu-practice',
     kind: 'MCU 工坊',
@@ -263,7 +266,7 @@ export const projects: AelsProject[] = [
     position: '具备基本工具能力和足够的 C 语言能力后，进入 STM32F1 的启动、寄存器、外设和调试实践。',
     description: '当前 MCU 教学建设主线；围绕课程、代码、模拟和真板逐步建立验证闭环。',
     evidence: '课程设计已经形成，仓库实现仍处早期建设阶段。',
-    relations: ['micro-forge 提供部分确定性模拟能力', 'Tutorial_FreeRTOS 提供概念补充', '不预设统一结课产品'],
+    relations: ['micro-forge 提供部分确定性模拟能力', 'RTOSHub 提供可按需选读的概念补充', '后续接收 BareMetal-Drivers 的通用 C 驱动', '不预设统一结课产品'],
   },
   {
     name: 'BareMetal-Drivers',
@@ -274,10 +277,10 @@ export const projects: AelsProject[] = [
     kind: '代码资产',
     domains: ['MCU', '驱动'],
     stage: 'building',
-    position: '保存和整理可复用的裸机驱动与器件资产。',
-    description: '它可以接收经过验证的成熟驱动，但不是 ST-Forge 之后的固定学习阶段。',
-    evidence: '已有 STM32 与 OLED/I2C 等代码；统一构建、测试和 CI 仍需加强。',
-    relations: ['可承接平台工坊中成熟的可复用资产'],
+    position: '通用裸机 C 驱动与器件资产，后续并入 ST-Forge。',
+    description: '通用驱动与平台适配分开，迁移验收后再退役独立仓。',
+    evidence: '已有 STM32 与 OLED/I2C 等代码；新仓验证尚未完成。',
+    relations: ['ST-Forge 负责接收和首轮板级验证'],
   },
   {
     name: 'bareline',
@@ -288,10 +291,10 @@ export const projects: AelsProject[] = [
     kind: '工程桥梁',
     domains: ['C++', 'MCU'],
     stage: 'verifiable',
-    position: '从现代 C++ 进入无堆、无异常、静态分派与交叉编译的 MCU 工程。',
-    description: '资源受限环境中的现代 C++ shell 库和工程示例。',
+    position: '面向资源受限设备的现代 C++ 串口 shell。',
+    description: '计划把 shell、测试和示例并入 libestdx，验证后再退役独立仓。',
     evidence: '具备 Host 测试、交叉构建与 STM32F103 真板示例。',
-    relations: ['可在 ST-Forge 的真实 UART 工程中形成稳定消费关系'],
+    relations: ['后续由 libestdx 承接，不是 ST-Forge C 主课的前置'],
   },
   {
     name: 'imx-forge',
@@ -302,10 +305,10 @@ export const projects: AelsProject[] = [
     kind: 'Linux 平台工坊',
     domains: ['i.MX6ULL', 'Embedded Linux'],
     stage: 'delivered',
-    position: '用较简单的 i.MX6ULL 打通 U-Boot、内核、设备树、rootfs、驱动和板端调试。',
-    description: '嵌入式 Linux 的成熟入门工坊，兼顾教学解释与真实 BSP 交付。',
+    position: '在 i.MX6ULL 上从试跑 Linux 和认识 U-Boot 开始，再学内核、根文件系统、驱动和用户态应用。',
+    description: '嵌入式 Linux 入门主线和工程工坊。把能单独跟做的板级项目装进可复建的系统镜像。',
     evidence: '已有版本发布、可复现构建和真板验证记录。',
-    relations: ['可继续进入 rk-forge 的不同 Rockchip 平台', '固定版本消费 buildmeter', '为 CFBox 提供真板验收环境'],
+    relations: ['与 rk-forge 是并列的嵌入式 Linux 入口', '固定版本消费 buildmeter', '为 CFBox 提供开发板验收环境'],
   },
   {
     name: 'rk-forge',
@@ -316,26 +319,11 @@ export const projects: AelsProject[] = [
     kind: 'Linux 平台工坊',
     domains: ['Rockchip', 'Embedded Linux'],
     stage: 'building',
-    position: '根据已有经验和目标平台进入 RK3506B、RK3568 或 RK3588，不要求依次购买和学习全部开发板。',
-    description: '横跨 32/64 位 Rockchip 平台的板级工作区，各平台保持工具链、ABI 与产物边界。',
-    evidence: '三板定位和工作区已经形成，平台课程与真板证据仍在持续建设。',
-    relations: ['可承接 imx-forge 之后的平台深化', '固定版本消费 buildmeter', 'h618_forge 提供主线化横向参考'],
+    position: '在本仓完成共同入门，再按手头的 RK3506B、RK3568 或 RK3588 选一条路线。',
+    description: 'Rockchip 教学和工程仓：工业 Linux、Linux 驱动与 Android 应用、端侧 AI 与媒体按板分工。',
+    evidence: '各板已分别记录部分启动或外设验证，Android 应用的部署镜像仍待确认。',
+    relations: ['与 imx-forge 并列，仓内教共同基础', '固定版本消费 buildmeter'],
   },
-  {
-    name: 'h618_forge',
-    slug: 'h618-forge',
-    repo: github('h618_forge'),
-    lane: 'learning',
-    group: 'linux-practice',
-    kind: '横向参考',
-    domains: ['Allwinner', 'Mainline Linux'],
-    stage: 'verifiable',
-    position: '对照主线 U-Boot、TF-A、Linux 与自建 rootfs 的实践路径。',
-    description: 'Allwinner H618 主线化研究工作区，不是 i.MX6ULL 或 Rockchip 的固定后继。',
-    evidence: '已有完整主线链路和真板验证日志。',
-    relations: ['为 imx-forge 与 rk-forge 提供横向方法参考'],
-  },
-
   {
     name: 'CFBox',
     slug: 'cfbox',
@@ -365,20 +353,6 @@ export const projects: AelsProject[] = [
     relations: ['可选取 QuarkWidgets 或 CF 产品中的稳定组件做工程交接'],
   },
   {
-    name: 'edgecv',
-    slug: 'edgecv',
-    repo: github('edgecv'),
-    lane: 'learning',
-    group: 'gui-topics',
-    kind: '工程专题',
-    domains: ['C++', 'OpenCV'],
-    stage: 'building',
-    position: '研究如何为动态 OpenCV 接口建立类型安全的现代 C++ facade。',
-    description: '独立工程专题；在出现真实板端或产品消费者前，不进入核心学习主路。',
-    evidence: '已有 C++20 库设计与示例，真实消费者尚未建立。',
-    relations: ['与主学习路线保持相邻，不预设为下一阶段'],
-  },
-  {
     name: 'Cinux',
     slug: 'cinux',
     repo: github('Cinux'),
@@ -388,7 +362,7 @@ export const projects: AelsProject[] = [
     domains: ['OS', 'C++'],
     stage: 'verifiable',
     position: '持续探索 x86_64 内核、用户态、文件系统和 GUI，并把稳定能力交给教学重放。',
-    description: '现代 C++ 操作系统实验产品；基础组件和 GUI 代码统一收拢在本仓库维护。',
+    description: '用 C++ 建设的实验操作系统，正式交付转向独立内核，旧的引导和桌面实现保留供学习。',
     evidence: '已有 Host/QEMU 测试、版本发布与可运行系统能力。',
     relations: ['稳定能力由 Cinux-Book 负责教学重放'],
   },
@@ -496,13 +470,13 @@ export const projects: AelsProject[] = [
     repo: github('ZerOS'),
     lane: 'learning',
     group: 'systems-fundamentals',
-    kind: '教学专题',
+    kind: '裸机实时操作系统',
     domains: ['RTOS', 'MCU', '现代 C++'],
     stage: 'building',
-    position: '用 C++23 从零写一个裸机 RTOS，在 Cortex-M3 上理解实时系统机制。',
-    description: '玩具级但约束严格：无堆、无 RTTI、无异常、无 C ABI，一套内核在桌面单测、Renode 与 QEMU 仿真以及真板环境运行。',
-    evidence: 'MIT 许可，README 标明 Cortex-M3 与 freestanding 约束（2026-10-23 读取仓库首页）。',
-    relations: ['README 自述与 Tutorial_AwesomeModernCPP 建立联动', '承接 Tutorial_FreeRTOS 概念通识之后的 RTOS 实战'],
+    position: 'AELS 自主维护的 C++23 裸机 RTOS，供读者研究任务切换、定时器和中断通知。',
+    description: '以 Cortex-M3 为基线，计划移植到一块 Cortex-M4 开发板，并在 Linux 和原生 Windows 上提供任务实验。',
+    evidence: 'MIT 许可，仓库列出了桌面单元测试、Renode、QEMU 与 Cortex-M3 开发板的验证入口。',
+    relations: ['Tutorial_AwesomeModernCPP 连载用 ZerOS 讲解内核实现', 'RTOSHub 讲系统用法，ZerOS 可独立选读'],
   },
   {
     name: 'libestdx',
@@ -510,13 +484,13 @@ export const projects: AelsProject[] = [
     repo: github('libestdx'),
     lane: 'learning',
     group: 'mcu-practice',
-    kind: '器件驱动库',
+    kind: '嵌入式组件库',
     domains: ['MCU', '现代 C++', '驱动'],
     stage: 'building',
-    position: 'C++23 编写的嵌入式器件驱动库，给单片机工程提供现代化驱动资产。',
-    description: '从教程主线解耦出来供浅克隆取用，构建面向 STM32F103C8T6，仿真验证依赖 Renode。',
-    evidence: 'README 自述与 Tutorial_AwesomeModernCPP 联动及持续建设状态，工具链 arm-none-eabi-gcc 加 CMake 加 Ninja（2026-10-23 读取仓库首页）。',
-    relations: ['Tutorial_AwesomeModernCPP 的联动仓库', '为 ST-Forge 与裸机工程提供驱动层'],
+    position: '提供 C++23 器件组件，当前以 STM32F103C8T6 为主要验证平台。',
+    description: '和 ModernCPP 的 F103 教程联动，后续承接 bareline 的串口 shell、测试和示例。',
+    evidence: '已有 F103 器件与 UART 示例、Renode 验证入口。',
+    relations: ['Tutorial_AwesomeModernCPP 的联动仓库', '供 ST-Forge 读者按需选读，不是 C 主课前置'],
   },
   {
     name: 'devtree-journey',
@@ -527,10 +501,10 @@ export const projects: AelsProject[] = [
     kind: '专题实验',
     domains: ['设备树', 'Linux', 'U-Boot'],
     stage: 'building',
-    position: '面向 Linux 与 U-Boot 的设备树学习实验仓。',
-    description: '讲义加可跟跑实验，从 exercises/lab/00-bootstrap 开始，每个实验自带命令与验收条件。',
-    evidence: 'README 写明本地 VitePress 预览方式与已验证的工具版本 dtc v1.8.1（2026-10-23 读取仓库首页）。',
-    relations: ['与 imx-forge、rk-forge 的板级实践互链', '嵌入式 Linux 路线的设备树横向入口'],
+    position: '面向 Linux 与 U-Boot 学习和验证设备树，也练习自己编写设备树工具。',
+    description: '无板练习从编译产物查到 Linux 使用的树。edtc 的长期目标是替换 dtc。',
+    evidence: '已有十四组实验和 QEMU 运行时设备树记录，edtc 还在起步。',
+    relations: ['为 imx-forge 和 rk-forge 提供设备树排查参照', '与 bootflint 分别讲设备树及引导交接'],
   },
 ]
 
@@ -546,11 +520,24 @@ export const projects: AelsProject[] = [
     if (!groupIds[project.lane].has(project.group)) {
       throw new Error(`project-data: 项目 ${project.name} 的 group "${project.group}" 不属于 lane "${project.lane}"`)
     }
+    if (project.todo && /^\//.test(project.todo)) {
+      throw new Error(`project-data: 项目 ${project.name} 的 todo 要写仓库内的相对路径，不以 / 开头`)
+    }
     if (seenSlugs.has(project.slug)) {
       throw new Error(`project-data: slug "${project.slug}" 重复（${project.name}）`)
     }
     seenSlugs.add(project.slug)
   }
+}
+
+export const DEFAULT_TODO_PATH = 'TODO.md'
+const projectBySlug = new Map(projects.map((project) => [project.slug, project]))
+/** 某座仓的 TODO 页在 GitHub 上的地址，总站「路线与进行中」的细节链接从这里来 */
+export function projectTodoUrl(slug: string | undefined): string | undefined {
+  if (!slug) return undefined
+  const project = projectBySlug.get(slug)
+  if (!project) return undefined
+  return `${project.repo}/blob/HEAD/${project.todo || DEFAULT_TODO_PATH}`
 }
 
 export const publicProjectNames = projects.map((project) => project.name)

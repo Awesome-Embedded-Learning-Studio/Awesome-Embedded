@@ -17,8 +17,9 @@ title: "anatomy_memory"
 
 ## 与 AELS 的关系
 
-属于教学线「C++ 工程实践」分组，是 [aex](/projects/aex) 的 spoke，与 [Tutorial_cpp_SimpleIniParser](/projects/tutorial-cpp-simple-ini-parser) 并列：一个做小库的工程闭环，一个做内存管理的高阶工程实验。
+属于教学线「C++ 工程实践」分组。从现有分配器和视频出发，用论文、源码和小实验研究内存管理。[aex](/projects/aex) 可以选用完成的案例，不限定研究进度。
 
 ## 链接
 
 - [GitHub 仓库](https://github.com/Awesome-Embedded-Learning-Studio/anatomy_memory)
+- [配置文件与内存研究规划](/plans/cpp-research)

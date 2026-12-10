@@ -22,7 +22,7 @@ title: "Tutorial_AwesomeQt 规划"
 
 放量线排在收尾之后。model 栏按剩余清单复刻，复用 widget 栏跑通的发布流程。专家层补齐两篇深水区，QtBase 整卷完结。
 
-Qt embedded 线是规划里自认"中文 Qt 教程真空地带"的方向：工具链与 sysroot 公共基础，加 i.MX6ULL、RK3568、RK3588、Allwinner 四类板的板级差异篇。它等无板复现的前置就绪后开工，前置有两个来源：lightroot 产出 QEMU 可复现的镜像样例，或中心站的联合构建落地。
+嵌入式 Qt 方向会讲工具链和 sysroot（交叉编译所用的目标系统库和头文件），再分别说明 i.MX6ULL、RK3568 和 RK3588 的板级差异。等 [lightroot](/plans/lightroot) 提供可复做的 Linux QEMU 镜像样例再开工，不等中心站的联合构建。
 
 ## 近期要做的事
 
@@ -33,7 +33,7 @@ Qt embedded 线是规划里自认"中文 Qt 教程真空地带"的方向：工�
 ## 边界与不做的事
 
 - 实例库不按登记全量的愿景数字倒排产能，由实际主题触发。industrial 栏等 widget 链复用就位再接。
-- embedded 线的前置未就绪不开工，板级范围维持四类板不扩容。
+- embedded 线的前置未就绪不开工。板级示例限于 i.MX6ULL、RK3568 和 RK3588。
 - 教程不编造错误记录，真实错误段落等写到再补。
 - 英文版等中文线收官后再定。
 - 本页不承诺任何更新节奏。

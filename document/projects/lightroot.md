@@ -20,7 +20,7 @@ title: "lightroot"
 
 ## 与 AELS 的关系
 
-属于基建与验证线「构建与工具链」分组的构建系统实验：不替代 [imx-forge](/projects/imx-forge)、[rk-forge](/projects/rk-forge) 或 [h618_forge](/projects/h618-forge) 的板级内容——平台仓提供真实 BSP 与硬件事实，lightroot 先验证 typed IR、依赖解析、lockfile、执行器与最小 rootfs。
+lightroot 是构建系统实验，属于基建与验证线的「构建与工具链」分组。[imx-forge](/projects/imx-forge) 和 [rk-forge](/projects/rk-forge) 仍负责各自的板级支持包与硬件验证。lightroot 先验证类型化的配置表示、依赖解析、锁定文件、执行器与最小根文件系统。
 
 ## 链接
 

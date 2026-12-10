@@ -59,7 +59,7 @@ tags: [随笔]
 
 在 MCU 一侧，ST-Forge 以 Cortex-M3 处理器架构为主轴，从启动、指令集、异常一步步讲到存储系统，外设作为案例穿插其中，也围绕 ESP32-S3 理解 ESP-IDF、双核 RTOS、无线、USB 和现代 MCU SDK。（但是ESP32目前查无此人，笔者忙着跟其他项目爆破qaq）
 
-在嵌入式 Linux 一侧，我们将会从 i.MX6ULL 建立完整入门链路，再沿 Rockchip 的 RK3506、RK3568、RK3588 平台继续探索 mainline、U-Boot、设备树、驱动、Buildroot、OpenWrt、媒体和产品化，其中 RK3588 优先动工，H618 作为横向参考。目前的话，只留下了移植的记录！会逐步完善的！
+在嵌入式 Linux 一侧，我们会在 i.MX6ULL 上建立完整的入门链路。Rockchip 这边，会按 RK3506、RK3568 和 RK3588 各自的板卡条件，继续探索主线内核、U-Boot、设备树、驱动、Buildroot、OpenWrt 和媒体应用，其中 RK3588 优先动工。
 
 除此之外，Cinux、CFBox、micro-forge、lightroot、CFDesktop 等项目，继续尝试把课程里的知识带进模拟器、操作系统、Unix 工具、rootfs 和桌面产品。新规划的 wirestack 和 eai 还在起步阶段：前者以 USB 为旗舰线，把通信协议从物理层一层层讲上去，后者想把 AI 模型真正带到资源受限的设备上教学。
 

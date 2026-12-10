@@ -8,9 +8,9 @@ title: "ST-Forge"
 
 ## 简介
 
-面向 STM32F1 / Cortex-M3 的教学工坊，基准平台为 STM32F103C8T6 Blue Pill，使用 C、CMake、ARM GCC、OpenOCD 和 GDB。课程主轴 2026-10-24 起定为 Cortex-M3 处理器架构，问的是“这颗处理器为什么这样工作”，外设从课程主体降级为架构的应用案例，ARM 汇编的读与写织在架构线里。
+面向 STM32F1 / Cortex-M3 的教学工坊，基准平台为 STM32F103C8T6 Blue Pill，使用 C、CMake、ARM GCC、OpenOCD 和 GDB。课程前半年研究 Cortex-M3 和 STM32F103 自身，后半年重点学习常见外设控制与通信协议。ARM 汇编放在架构课程里讲。
 
-仓库已经公开，课程矩阵（P0 到 P9 十段）已定稿，章节建设中，具体内容由 ST-Forge 按自己的节奏建设。
+仓库已经公开，具体章节和实验由 ST-Forge 按进展调整。年度目标见 [ST-Forge 规划](/plans/st-forge)。
 
 ## 路线重点
 
@@ -26,7 +26,7 @@ title: "ST-Forge"
 
 ## 与 AELS 的关系
 
-属于教学线「MCU 实践」分组，是[学习地图](/roadmap/)第二支柱的建设主线。[micro-forge](/projects/micro-forge) 为部分实验提供确定性模拟，[Tutorial_FreeRTOS](/projects/tutorial-freertos) 提供 RTOS 概念补充，[bareline](/projects/bareline) 可在真实 UART 工程中形成消费关系。
+ST-Forge 是[学习地图](/roadmap/)里的单片机教学主线。[micro-forge](/projects/micro-forge) 为部分实验提供模拟验证，[RTOSHub](/projects/rtoshub) 可以按需补充 RTOS 概念。ST-Forge 后续接收 [BareMetal-Drivers](/projects/baremetal-drivers) 的通用 C 驱动，具体安排见[规划](/plans/st-forge)。想继续学 C++ 串口组件，可以按需查 [libestdx](/projects/libestdx)。
 
 ## 链接
 
