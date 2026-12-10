@@ -4,56 +4,60 @@ title: "PenguinLab 规划"
 
 # PenguinLab 规划
 
-## 这个仓库是什么
+[PenguinLab][repo] 是 AELS 以 Linux 为主的操作系统学习与研究仓。基础用 Linux 讲解和做实验，研究按问题展开，涵盖内核各子系统、驱动、用户态、虚拟化和 Linux 上游进展。Windows 等系统的历史、演进和机制也可以单独研究，或用来对照 Linux 的设计取舍。
 
-PenguinLab 是一个动手实验室，覆盖嵌入式 Linux 与桌面 Linux 的内部机制，从内核一直做到用户空间（仓库 description，2026-10-02 组织快照）。实验全部跑在 QEMU 模拟环境里，支持 ARM32、ARM64、RISC-V、x86_64 四种架构，不需要实体开发板（站内项目目录页与仓库 README）。内容用分层知识图谱组织，中英双语，教程站在线，地址见文末相关链接。
+## 第二年目标
 
-2026 年 10 月 22 日，仓库方向确定升格为内核与操作系统研究板块。工作内容从铺教程改为研究成熟的操作系统，包括研读论文、记录笔记、登记相关新闻，并用 C 或 C++ 复刻其中一部分机制。
+到 2027 年 12 月 8 日，PenguinLab 交付一条能独立跟完的 Linux 操作系统基础路线，发布内核机制研究、驱动实践和 Linux 上游分析各一份，并提供按问题查找的索引。读者能按所列版本和配置重跑实验，也能追溯分析的原始出处。
 
-现有教程与笔记全部保留，转作研究材料。仓库随后按新结构整体重构，旧内容怎么进入新结构，见下一代方向一节。
+## 当前进展
 
-## 现状
+以下情况以公开主分支的[提交 `fe48f40`][baseline]为准。
 
-本节事实来自仓库 README、仓库内进度索引 helpers/learning-progress/index.yaml 与 2026-10-02 组织快照，清点日期随文标注。
+- [通识基础][foundations]已有内核构建、QEMU 启动和模块实验的说明，进程与线程、虚拟地址空间、用户态与内核态等内容仍有待核对的草稿。
+- [内核子系统][kernel]和[驱动开发][drivers]已有专题资料。[`poll()` 示例][poll-example]包含内核模块、用户程序和一份 ARM64 QEMU 唤醒记录。[对应教程][poll-article]仍注明有输出待核对，这份旧记录不代表正文已全篇复验。
 
-存量内容方面，教程 130 篇、读书笔记 253 篇（2026-10-22 在仓库 document/tutorials/ 与 document/notes/ 逐个文件清点），可构建示例 12 个（README 第 66 行自述）。
+## 第二年的交付
 
-进度数字互相对不上。README 第 33 行写 89 个知识节点，进度索引记 total_nodes 97，教程文件实数又是 130。同一份索引记录亲测完成 7 项（2026-06-27 在 QEMU 上验证）与 handbook 骨架 89 项，仓库内待办文件 todo/content/10-system-programming.md 也自述几套数字对不上。
+### 一条以 Linux 为例的操作系统基础路线
 
-README 第 13 行的徽章写 Docusaurus 3.10，而 package.json 与 site/.vitepress/ 表明站点实际用 VitePress 1.6.4，徽章写错了。
+沿一个 C 程序从启动到退出的过程，讲清程序、进程和线程的区别，CPU 怎样分配给可运行的线程，进程为什么各有自己的地址空间，以及程序怎样通过系统调用请内核读写文件。区分操作系统普遍要解决的问题与 Linux 的具体做法。
 
-活跃度方面，2026-10-02 组织快照记录 5 星、1 fork、1 位贡献者、MIT 许可。
+读者不需要先学过操作系统或编译过内核。可以用 `/proc` 观察进程状态和地址空间，用 `strace` 记录程序向内核发出的请求。做到读者能在说明的 Linux 环境中独立跟完实验，拿结果解释程序从启动、请求内核到退出的过程，就算交付。现有内核构建和 QEMU 环境教程按需引用。
 
-最后提交是 2026-08-09 的 fe48f40（fix: ci crash），此后未再推送。这是个早期仓库，转向发生在体量还小的时候。
+### 首批研究专题与索引
 
-## 下一代方向
+| 成果 | 验收 |
+| --- | --- |
+| 内核机制研究 | 围绕一个具体行为，给出所用的源码版本与配置，说明实验观察到了什么、哪些条件会改变结果。 |
+| 驱动实践 | 给出从驱动到用户程序的可复做示例，验证有数据时怎样读到、没数据时会怎样。 |
+| Linux 上游分析 | 说明一项变化要解决的问题、方案和适用范围，链接原始讨论、提交或发布说明，区分仍在讨论、已经合并和已经随版本发布。能做版本对照就附结果，未验证的部分注明。 |
 
-主推方向是内核与操作系统研究板块，产出单位是研究单元。四样齐了算一份研究单元：一个机制的解释、用 C 或 C++ 写的最小复刻、在 QEMU 上的运行记录、旧材料的映射表。
+索引按问题整理，把已有教程、笔记、源码和实验记录接到相关专题。实验注明环境、配置、步骤、预期与实际结果。已有的 `poll()` 和等待队列材料可以用来试这套写法，具体选题、实现和发布顺序由 PenguinLab 自己定。不要求每个专题都用 C 或 C++ 复刻，也不要求每项研究都在 QEMU 中运行。
 
-板块的日常动作是研究成熟的操作系统、研读论文、记录笔记、登记相关新闻，研究单元把这些动作的产出固定成可复核的格式。第一个研究单元选哪个机制，待定，由维护者选题后开工。
+## 长期专题：Windows 与其他操作系统
 
-转向怎么落到存量上：仓库已有 130 篇教程与 253 篇笔记，研究单元需要的解释与复刻正用得上这批材料。新结构按单元组织，旧内容在单元里逐个建立映射后迁移，不整批搬迁。重构后的目录形态随第一个研究单元一并成形，在此之前不预铺空目录。
+研究可以独立讨论一种系统的历史和内核设计，也可以拿同一个问题做对照。例如看 Windows NT 怎样用句柄引用文件、进程等对象，再选打开文件这一项与 Linux 的文件描述符比较。专题注明系统版本，引用公开资料，区分实际观察到的行为和可以确认的内部实现。可以从一篇专题做起，不列为本年必交，也不另设一套 Windows 课程。
 
-## 近期要做的事
+## 交接与范围
 
-先做轻量修正，把数字与徽章改对，再启动第一个研究单元。
-
-- 查清 89、97、130 三个数字各自的出处，README 与进度索引统一到一套数。做完的标志是两处展示同一套数字，每个数字都能对应到仓库里的实际文件或索引字段。
-- 把 README 第 13 行的 Docusaurus 3.10 徽章改成 VitePress，版本号按 package.json 写。做完的标志是徽章与站点实际构建工具一致。
-- 对外进度按进度索引的实数展示亲测比例，按 7/97 计算。做完的标志是对外页面不再出现拿 130 篇教程总量当分母的完成度说法。
-
-## 边界与不做的事
-
-- 不再新开教程主线，不排定期的教程更新，仓库按研究单元推进，节奏跟选题走。
-- 现有教程与笔记保留为材料，随研究单元逐个建立映射后进入新结构，不做一次性整批的目录搬迁。
-- 机制复刻限定 C 与 C++，以单个机制的最小可运行为准，不追求覆盖整个内核。
-- 本页不代维护者选机制，也不承诺日历排期，"近期"指动手的先后，不指日期。
+- PenguinLab 可以独立学习。做 [imx-forge](/projects/imx-forge) 或 [rk-forge](/projects/rk-forge) 项目时，也可以回来查通用内核机制和驱动行为。具体板卡的启动链、设备树配置和实测仍由平台仓负责。
+- [Cinux](/projects/cinux) 可以用已有操作系统的研究结果作设计参照。Cinux 的实现和运行验收仍在自己的路线里。
+- 本年不要求覆盖所有内核子系统，不规定定期更新，也不整批迁移旧教程或笔记。具体改哪些章节、练习和代码，由 PenguinLab 的仓内计划安排。
 
 ## 相关链接
 
 - [项目目录 · PenguinLab](/projects/penguin-lab)
 - [学习地图](/roadmap/)
-- [组织路线与进行中](/todo/)
-- [PenguinLab GitHub 仓库](https://github.com/Awesome-Embedded-Learning-Studio/PenguinLab)
-- [PenguinLab 文档站](https://awesome-embedded-learning-studio.github.io/PenguinLab/)
-- 相邻项目：[imx-forge](/projects/imx-forge)、[rk-forge](/projects/rk-forge)、[Cinux](/projects/cinux)
+- [路线与进行中](/todo/)
+- [GitHub 仓库][repo]
+- [在线文档站][site]
+
+[repo]: https://github.com/Awesome-Embedded-Learning-Studio/PenguinLab
+[site]: https://awesome-embedded-learning-studio.github.io/PenguinLab/
+[baseline]: https://github.com/Awesome-Embedded-Learning-Studio/PenguinLab/commit/fe48f40fdeea9db9bd9e72e59d1cbe6e938b48c6
+[foundations]: https://github.com/Awesome-Embedded-Learning-Studio/PenguinLab/blob/fe48f40/document/tutorials/foundations/index.md
+[kernel]: https://github.com/Awesome-Embedded-Learning-Studio/PenguinLab/blob/fe48f40/document/tutorials/kernel/index.md
+[drivers]: https://github.com/Awesome-Embedded-Learning-Studio/PenguinLab/blob/fe48f40/document/tutorials/drivers/index.md
+[poll-example]: https://github.com/Awesome-Embedded-Learning-Studio/PenguinLab/blob/fe48f40/example/mini/03-poll/README.md#L32-L56
+[poll-article]: https://github.com/Awesome-Embedded-Learning-Studio/PenguinLab/blob/fe48f40/document/tutorials/drivers/03-drv-poll.md#L15-L19

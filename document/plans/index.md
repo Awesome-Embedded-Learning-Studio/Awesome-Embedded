@@ -17,6 +17,7 @@ title: "项目规划"
 - [EmbedBox 规划](/plans/embedbox)
 - [ST-Forge 规划](/plans/st-forge)
 - [PenguinLab 规划](/plans/penguin-lab)
+- [devtree-journey 规划](/plans/devtree-journey)
 - [lightroot 规划](/plans/lightroot)
 - [micro-forge 规划](/plans/micro-forge)
 - [bootflint 规划](/plans/bootflint)

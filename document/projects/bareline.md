@@ -12,7 +12,7 @@ title: "bareline"
 
 ## 与 AELS 的关系
 
-属于教学线「MCU 实践」分组，是裸机工程的基础设施：给 [ST-Forge](/projects/st-forge)、[BareMetal-Drivers](/projects/baremetal-drivers) 这类 MCU 项目提供可复用的命令行交互层。零堆 / 零异常的设计让它能安全跑在最小资源的 Cortex-M 上。
+shell、主机测试和 Blue Pill 串口示例计划并入 [libestdx](/projects/libestdx)。新版本能独立跟做后再退役旧仓；在这之前仍可从这里跑现有例程。[ST-Forge](/projects/st-forge) 的 C 主课不依赖 shell。
 
 ## 链接
 

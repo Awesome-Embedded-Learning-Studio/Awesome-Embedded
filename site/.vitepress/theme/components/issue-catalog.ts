@@ -7,9 +7,8 @@ export const issueGroups = [
   ['os', '操作系统', 'Operating systems', ['Cinux', 'Cinux-Book', 'ZerOS', 'Tutorial_FreeRTOS']],
   ['architecture', '体系结构与启动', 'Architecture & boot', ['micro-forge']],
   ['mcu', '嵌入式单片机', 'Microcontrollers', ['ST-Forge', 'BareMetal-Drivers', 'bareline', 'libestdx']],
-  ['linux', 'Linux', 'Linux', ['imx-forge', 'rk-forge', 'h618_forge', 'devtree-journey', 'PenguinLab', 'CFBox', 'lightroot']],
+  ['linux', 'Linux', 'Linux', ['imx-forge', 'rk-forge', 'devtree-journey', 'PenguinLab', 'CFBox', 'lightroot']],
   ['desktop', 'Qt 与桌面', 'Qt & desktop', ['Tutorial_AwesomeQt', 'QuarkWidgets', 'CFDesktop', 'qt-compile-pipeline', 'visor', 'vesper']],
-  ['vision', '视觉与嵌入式 AI', 'Vision & embedded AI', ['edgecv']],
   ['org', '站点、社区与工程工具', 'Site, community & tools', ['Awesome-Embedded', 'loupe', 'community', '.github', 'buildmeter', 'aex']],
   ['other', '其他仓库', 'Other repositories', []],
 ] as const

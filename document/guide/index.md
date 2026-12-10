@@ -29,7 +29,7 @@ AELS 没有一场必须全部通过的入学考试。先找到眼下缺少的能
 
 ## 我想学习系统和操作系统基本功
 
-- Linux 内核、系统调用、驱动和调试机制：按需进入 [PenguinLab](/projects/penguin-lab)。
+- 操作系统基础和 Linux 研究：从 [PenguinLab](/projects/penguin-lab) 入门，或按问题查内核、驱动和上游进展。
 - RTOS 的任务、队列、同步和调度语义：进入 [Tutorial_FreeRTOS](/projects/tutorial-freertos)，之后再到 MCU 路线（[ST-Forge](/roadmap/02-mcu/)）观察真实平台上的差异。
 - 用现代 C++ 从零理解一个操作系统：进入 [Cinux-Book](/projects/cinux-book)。想直接看前沿代码，则进入 [Cinux](/projects/cinux)。
 
@@ -38,8 +38,8 @@ AELS 没有一场必须全部通过的入学考试。先找到眼下缺少的能
 ## 我想进入真实嵌入式平台
 
 - STM32：具备基本工具能力和足够的 C 语言能力后进入 [ST-Forge](/roadmap/02-mcu/)。仓库正在逐步建设课程、模拟与真板验证，不预设统一结课产品。
-- 嵌入式 Linux 入门：从 [imx-forge](/roadmap/03-linux/imx-forge) 打通较完整的板级链路。
-- 已有 Linux BSP 经验或目标明确：直接按平台进入 [rk-forge](/roadmap/03-linux/rk-forge)，不要求依次购买全部 Rockchip 开发板。
+- i.MX6ULL：可以从 [imx-forge](/roadmap/03-linux/imx-forge) 直接入门，从试跑系统学到镜像交付。
+- Rockchip：可以从 [rk-forge](/roadmap/03-linux/rk-forge) 的共同基础入门，再选手头的板做项目。无需先学 i.MX6ULL。
 
 ## 我想看真实产品或参与建设
 

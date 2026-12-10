@@ -26,7 +26,7 @@ title: "ST-Forge"
 
 ## 与 AELS 的关系
 
-属于教学线「MCU 实践」分组，是[学习地图](/roadmap/)第二支柱的建设主线。[micro-forge](/projects/micro-forge) 为部分实验提供确定性模拟，[Tutorial_FreeRTOS](/projects/tutorial-freertos) 提供 RTOS 概念补充，[bareline](/projects/bareline) 可在真实 UART 工程中形成消费关系。
+ST-Forge 是[学习地图](/roadmap/)里的单片机教学主线。[micro-forge](/projects/micro-forge) 为部分实验提供模拟验证，[Tutorial_FreeRTOS](/projects/tutorial-freertos) 补充 RTOS 概念。ST-Forge 后续接收 [BareMetal-Drivers](/projects/baremetal-drivers) 的通用 C 驱动，具体安排见[规划](/plans/st-forge)。想继续学 C++ 串口组件，可以按需查 [libestdx](/projects/libestdx)。
 
 ## 链接
 

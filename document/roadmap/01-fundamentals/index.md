@@ -26,14 +26,14 @@ title: "工具、语言与工程基础"
 
 - [SimpleIniParser](/projects/tutorial-cpp-simple-ini-parser)：从明确的 INI 子集出发，建立错误模型、正反测试、安装、版本和真实消费。
 - [anatomy_memory](/projects/anatomy-memory)：从不变量、sanitizer 和并发检查入手，证明正确，再严谨讨论性能。
-- [bareline](/projects/bareline)：把无堆、无异常、静态分派、Host 测试和交叉编译带入 MCU。
+- [bareline](/projects/bareline)：用一个串口 shell 练无堆、无异常的 MCU 工程；后续由 [libestdx](/projects/libestdx) 承接。
 - [CFBox](/projects/cfbox)：在 Linux userspace 中处理 POSIX 行为、差分测试、rootfs、QEMU 与真板交付。
 
 这些项目不是所有人的统一必修课。我们把它们搭成从语言基础进入系统或嵌入式实践的不同桥梁。
 
 ## 按需补充的基础知识
 
-- [PenguinLab](/projects/penguin-lab)：Linux 内核、系统编程和调试机制。
+- [PenguinLab](/projects/penguin-lab)：以 Linux 为例学操作系统基础，也可按问题查内核和驱动研究。
 - [Tutorial_FreeRTOS](/projects/tutorial-freertos)：任务、队列、同步和调度等通用 RTOS 语义。
 - [Tutorial_AwesomeHardware](/projects/tutorial-awesome-hardware)：电源、电路、器件、接口和板级调试知识。
 - [Tutorial_AwesomeQt](/projects/tutorial-awesome-qt)：Qt 6 与 GUI 应用开发。

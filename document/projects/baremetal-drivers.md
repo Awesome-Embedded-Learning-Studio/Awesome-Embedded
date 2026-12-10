@@ -6,9 +6,9 @@ title: "BareMetal-Drivers"
 
 ## 简介
 
-单片机裸机通用驱动与器件资产库：GPIO、I2C、OLED 显示、图形基元、UI 组件与系统组件等模块直接操作寄存器，不依赖复杂框架，以 STM32 为主要实现并通过硬件抽象层支持向其他 MCU 移植。
+通用裸机 C 驱动与器件资产库，已有 GPIO、I2C 和 OLED 等代码，现有板级实现以 STM32 为主。
 
-它接收经过验证的成熟驱动资产，但不是 ST-Forge 之后的固定学习阶段；统一构建、测试与 CI 状态以仓库为准。
+后续并入 [ST-Forge](/projects/st-forge) 的通用驱动模块。器件与协议代码保持平台无关，具体控制器由适配层处理。迁移和验证还未完成，旧仓入口暂留。
 
 ## 前置知识
 
@@ -18,7 +18,7 @@ title: "BareMetal-Drivers"
 
 ## 与 AELS 的关系
 
-属于教学线「MCU 实践」分组，与 [ST-Forge](/projects/st-forge) 平台工坊配套：工坊里验证成熟的可复用资产沉淀到这里，供 [bareline](/projects/bareline) 这类裸机工程消费。
+[ST-Forge](/projects/st-forge) 是首个课程使用和真板验证场景。迁入的通用驱动仍能供其他裸机工程独立引用。验收和入口切换见 [ST-Forge 规划](/plans/st-forge)。
 
 ## 链接
 

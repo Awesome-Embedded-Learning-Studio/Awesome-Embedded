@@ -11,30 +11,26 @@ title: "嵌入式 Linux 实践"
 ```mermaid
 flowchart TD
     accTitle: 嵌入式 Linux 学习路径
-    accDescr: 从第一块板级 Linux 出发，在 imx-forge 与 rk-forge 之间按目标平台选择路径。
-    START["第一次完整学习板级 Linux"] --> IMX["imx-forge · i.MX6ULL<br/>打通较简单的完整链路"]
-    IMX -. 建议继续而非强制 .-> RK["rk-forge · Rockchip 工作区"]
-    DIRECT["已有 BSP 经验或目标板明确"] --> RK
-    RK --> RK32["RK3506B<br/>32 位工业平台"]
-    RK --> RK64["RK3568<br/>64 位通用平台"]
-    RK --> RK8["RK3588<br/>高性能异构平台"]
-    REF["h618_forge · H618 主线化实践"] -. 横向参考 .-> IMX
-    REF -. 横向参考 .-> RK
+    accDescr: 按手头的开发板从 imx-forge 或 rk-forge 独立入门，rk-forge 在仓内分板学习。
+    START["按手头的开发板或学习目标选入口"] --> IMX["imx-forge · i.MX6ULL<br/>从基本操作到完整工程"]
+    START --> RK["rk-forge · Rockchip<br/>仓内共同入门"]
+    RK --> RK32["RK3506B<br/>存储与工业接口"]
+    RK --> RK64["RK3568<br/>Linux 驱动与 Android 应用"]
+    RK --> RK8["RK3588<br/>端侧 AI 与媒体加速"]
 ```
 
 图在窄屏可以左右滑动，点右下角的按钮放大。
 
-- [imx-forge](/roadmap/03-linux/imx-forge) 适合第一次打通完整链路。i.MX6ULL 平台较简单，资料充足，仓库已经形成版本发布、可复现构建和真板验收。
-- [rk-forge](/roadmap/03-linux/rk-forge) 面向 RK3506B、RK3568 和 RK3588。三块板共享工作区和方法，但不共享未经区分的 ABI、工具链和构建产物。学习者按背景和目标选择，不要求依次购买全部开发板。
-- [h618_forge](/projects/h618-forge) 提供 Allwinner H618 的主线 U-Boot、TF-A（ARM Trusted Firmware，启动链中的可信固件）、Linux 与 rootfs 横向参考，不是固定后继路线。它定位为支线，内容延后更新，适合手头有板的学习者作横向对照。
+- 有 i.MX6ULL，可以直接从 [imx-forge](/roadmap/03-linux/imx-forge) 入门。它带读者从试跑系统走到驱动、用户态应用和镜像交付。
+- 有 Rockchip 开发板，可以直接从 [rk-forge](/roadmap/03-linux/rk-forge) 入门。共同基础在本仓学，再按手头的板选项目。不要求先学 imx-forge，也不要求依次购买全部开发板。各板的构建产物和实测记录分别核对。
 
 ## 系统知识与平台实践允许交叉
 
-[PenguinLab](/projects/penguin-lab) 用 QEMU 解释通用 Linux 内核、系统编程和调试机制。不买板也能开工，拿它把内核机制过一遍，等 BSP（板级支持包，厂商为具体板卡提供的内核、bootloader 与板级软件包）实践里被中断、内存、驱动或调试的问题卡住了，再回来深化。
+[PenguinLab](/projects/penguin-lab) 以 Linux 为例讲操作系统基础，也有内核和驱动专题。已有的 QEMU 实验不用开发板。你可以独立学习，也可以在板级实践中遇到内存、中断或驱动问题时，回来查对应的机制。
 
-[devtree-journey](/projects/devtree-journey) 用讲义加可跟跑实验讲 Linux 与 U-Boot 的设备树，每个实验自带命令与验收条件。你可以在进入平台前拿它练手，也可以等改设备树改出问题时回来查。
+[devtree-journey](/projects/devtree-journey) 用讲义和可跟做的实验讲 Linux 与 U-Boot 的设备树。你可以在进入平台前拿它练手，也可以等改设备树遇到问题时回来查。[第二年规划](/plans/devtree-journey)写明无板排错路线和自己编译设备树的工程训练。
 
-平台 forge（imx-forge、rk-forge、h618_forge 这类围绕具体 SoC 平台组织的教学仓库）仍然会把必要的内容放回具体上下文里重新解释。我们会在 QEMU 里观察内核机制，但这不等于已经理解某块 SoC 的启动链、厂商补丁、设备树和电气事实。
+imx-forge 和 rk-forge 会在具体板卡的教程里解释用到的机制。QEMU 可以用来观察内核行为，实际板卡的启动链、厂商补丁、设备树和电气行为仍要对照开发板的资料与验证记录。
 
 ## 工程项目与基建
 

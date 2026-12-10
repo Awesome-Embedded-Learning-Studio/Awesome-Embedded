@@ -51,11 +51,11 @@ EmbedBox 教常用工具。C-Journey 和 ModernCPP 分别是 C 与现代 C++ 的
 
 ### [MCU 实践](/roadmap/02-mcu/)
 
-当前以 ST-Forge 为建设主线。Tutorial_FreeRTOS、AwesomeHardware 和 micro-forge 分别提供概念、硬件与模拟支持；BareMetal-Drivers 可以接收成熟资产，libestdx 与 ZerOS 分别提供现代 C++ 驱动资产和裸机 RTOS 教学专题，它们都不是固定课程阶段。
+当前以 ST-Forge 为建设主线。Tutorial_FreeRTOS、AwesomeHardware 和 micro-forge 分别提供概念、硬件和模拟支持。通用 C 驱动计划从 BareMetal-Drivers 并入 ST-Forge，C++ 串口 shell 则从 bareline 并入 libestdx。ZerOS 是独立的裸机 RTOS 教学专题，不是固定课程阶段。
 
 ### [嵌入式 Linux 实践](/roadmap/03-linux/)
 
-imx-forge 适合第一次打通完整板级链路；rk-forge 根据开发板与目标选择平台；h618_forge 提供主线化横向参考。PenguinLab、devtree-journey、CFBox、buildmeter 和 lightroot 各自承担系统知识、设备树专题、工程项目或基建职责。
+imx-forge 和 rk-forge 是并列入口，读者按手头的平台选。imx-forge 带读者走完 i.MX6ULL 上的 Linux 工程，rk-forge 在仓内教 Rockchip 的共同基础，再按板实践。PenguinLab、devtree-journey、CFBox、buildmeter 和 lightroot 按需提供专题、工程项目或构建工具。
 
 ### [Cinux：产品与教学重放](/roadmap/04-specialty/)
 

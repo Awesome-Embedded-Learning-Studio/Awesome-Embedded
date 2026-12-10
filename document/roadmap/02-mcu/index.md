@@ -21,9 +21,9 @@ ST-Forge 以 STM32F1 / Cortex-M3 为主要教学平台，课程主轴 2026-10-24
 | [micro-forge](/projects/micro-forge) | 为受支持的 STM32F103 固件提供确定性模拟、故障注入和 CI 入口 | 只覆盖已经实现和回归的 CPU/外设行为，不替代真板 |
 | [Tutorial_FreeRTOS](/projects/tutorial-freertos) | 在 Host 上解释任务、队列、同步和调度语义 | 不证明 STM32 上的实时性、移植和外设行为 |
 | [Tutorial_AwesomeHardware](/projects/tutorial-awesome-hardware) | 补充读手册、电源、电路、接口和板级调试知识 | 当前 MCU 硬件内容仍在逐步建设 |
-| [BareMetal-Drivers](/projects/baremetal-drivers) | 保存可复用的驱动和器件资产 | 可以接收成熟成果，但不是固定下一阶段 |
-| [bareline](/projects/bareline) | 展示现代 C++ 如何进入无堆、无异常的 MCU 工程 | 只有被真实的 STM32 工程实际用起来后，才算完成课程交接 |
-| [libestdx](/projects/libestdx) | 提供 C++23 的 STM32F103C8T6 器件驱动资产 | 从教程主线解耦出来供取用，仿真验证依赖 Renode，不是课程阶段 |
+| [BareMetal-Drivers](/projects/baremetal-drivers) | 通用 C 器件与协议驱动，后续并入 ST-Forge | 通用层不绑定 STM32，现有入口暂留 |
+| [bareline](/projects/bareline) | 无堆、无异常的 C++ 串口 shell，后续并入 libestdx | 迁移验收前继续用现有入口 |
+| [libestdx](/projects/libestdx) | ModernCPP 的 C++23 器件组件，后续承接串口 shell | 是 C++ 选读，不作为 ST-Forge C 主课的前置 |
 
 ## 验证怎样逐步晋升
 

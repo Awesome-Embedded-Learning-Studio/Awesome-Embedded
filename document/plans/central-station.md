@@ -66,7 +66,7 @@ GitHub 组织首页 README 与各仓库简介按新口径改写，与站内保�
 
 ## 边界与不做的事
 
-- imx-forge、rk-forge、h618-forge 三个 forge 是独立产品，不合并，不抽公共模板，各自的规划在自己的规划页里。
+- imx-forge 和 rk-forge 各自维护，不合并，也不从两仓抽公共模板。每座仓的方向见各自的规划页。
 
 - GUI 框架线归 visor，桌面线归 vesper，Cinux-Base 并回 Cinux 主仓。中心站不新造说法，只按这个归属改写旧句子。
 

@@ -18,7 +18,7 @@ st-forge 是我们锁定在 **STM32F1 / ARM Cortex-M3** 上的单片机学习工
 - **语言**：C 是课程主线，运行时机制带 C++ 对照，C++ 本身不是主线
 - **工具链**：CMake、ARM GCC、OpenOCD、GDB、ST-Link
 - **生态对照**：STM32CubeMX、MDK 和其他商业工具只用于说明生态差异
-- **外设边界**：外设不养生产驱动，成熟可复用的驱动进入 BareMetal-Drivers
+- **外设边界**：板级例程讲寄存器与外设。BareMetal-Drivers 后续并入仓内通用驱动模块，板级适配与通用层分开
 - **验证原则**：Host、micro-forge 和 STM32F103 真板各自证明一个层面的行为
 
 STM32F4、F7、H7 等系列不进入当前路线。现代 C++ 外设抽象我们只保留为远期独立选修，不与 C 主线并行维护。
@@ -62,12 +62,12 @@ ARM 汇编的读与写织在架构线里，我们给自己定的目标是读得�
 
 | 仓库 | 职责 |
 |---|---|
-| st-forge | 课程、最小实验、Blue Pill 工程与真板验证 |
+| ST-Forge | C 主课、Blue Pill 工程与真板验证，后续在仓内维护通用 C 驱动 |
 | micro-forge | 已支持 STM32F103 能力的模拟、追踪和可观测性 |
-| BareMetal-Drivers | 成熟、可复用的器件、协议和生产型驱动资产 |
+| BareMetal-Drivers | 通用器件与协议资产，迁入 ST-Forge 并通过验收后退役 |
 | Tutorial_FreeRTOS | FreeRTOS 通识、Host 模拟和内核原语教学 |
 
-st-forge 里的寄存器实现服务于教学，我们会故意写得直接和低效。成熟、可复用的驱动进入 BareMetal-Drivers，避免双份维护。
+寄存器例程服务于教学，可复用的器件和协议代码由独立于平台的通用模块维护。引脚、时钟和控制器仍由板级适配负责。迁移期间可继续使用原驱动仓，详情见 [ST-Forge 规划](/plans/st-forge)。
 
 ## 远期选修与不做事项
 

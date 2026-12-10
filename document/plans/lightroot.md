@@ -46,7 +46,7 @@ lightroot 是组织公开的嵌入式 rootfs 构建器。rootfs 指根文件系�
 
 ## 边界与不做的事
 
-- 不替代 imx-forge、rk-forge、h618_forge 的板级内容，平台仓提供真实 BSP 与硬件事实，本仓只做构建机制，两边配合（口径见[项目页](/projects/lightroot)）。
+- 不替代 imx-forge 和 rk-forge 的板级内容。平台仓仍负责板级支持包和硬件验证，lightroot 专注构建机制。分工见[项目页](/projects/lightroot)。
 
 - rootfs 构建在组织内只保留本仓一个入口，不再为其他发行版另开仓库。
 

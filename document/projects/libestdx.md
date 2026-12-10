@@ -8,7 +8,9 @@ C++23 编写的嵌入式器件驱动库（EmbededStdExtension），面向 STM32F
 
 ## 与 AELS 的关系
 
-属于教学线「MCU 实践」分组，是 [Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 的联动仓库：教程讲现代 C++ 的写法，这里把写法沉淀成能烧到板上的驱动资产，供 [ST-Forge](/projects/st-forge) 与其他裸机工程复用。
+libestdx 和 [Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 的 F103 教程联动，把现代 C++ 的写法做成可复用的器件组件。后续接收 [bareline](/projects/bareline) 的无堆、无异常串口 shell，同步迁入主机测试和 Blue Pill 示例。验收时 shell 能脱离 STM32 HAL 做主机回归，接入 Blue Pill 串口后能查询帮助和控制 LED。
+
+它是 [ST-Forge](/projects/st-forge) 读者可按需选读的 C++ 对照，不是 C 主课的前置。
 
 ## 链接
 

@@ -8,9 +8,9 @@ title: "imx-forge"
 
 ## 简介
 
-面向 NXP i.MX6ULL 的嵌入式 Linux 开发工坊，也是第一次打通完整板级链路的推荐入口：Docker 一键搭建开发环境，内核轨 2026 年 9 月起收敛为主线单轨（当前 v7.2.9），覆盖从交叉编译工具链到 U-Boot、内核、设备树、根文件系统与驱动开发的完整学习路径。
+面向 NXP i.MX6ULL 的嵌入式 Linux 入门主线和工程工坊。读者从 Linux 常识和试跑现有系统开始，学习用 U-Boot 引导 Linux、构建内核与根文件系统，再做驱动和用户态应用。项目可以独立跟做，也能装入同一份镜像。[imx-forge 规划](/plans/imx-forge)列了学习顺序和年底验收。
 
-v1.0.0 已在正点原子阿尔法开发板完成 SD 卡与 eMMC 启动验证，进入成熟维护阶段；当前内核版本、工具链与教程覆盖范围以仓库 README 为准。
+v1.0.0 已在正点原子阿尔法开发板完成 SD 卡与 eMMC 启动验证。里边的历史构建环境与现在的主分支不同，跟做时用所选版本的教程和工具链。
 
 ## 路线重点
 
@@ -27,7 +27,7 @@ v1.0.0 已在正点原子阿尔法开发板完成 SD 卡与 eMMC 启动验证，
 
 ## 与 AELS 的关系
 
-属于教学线「嵌入式 Linux 实践」分组，是[学习地图](/roadmap/)第三支柱的第一站。可继续进入 [rk-forge](/projects/rk-forge) 的 Rockchip 平台深化，[h618_forge](/projects/h618-forge) 提供主线化横向参考；固定版本消费 [buildmeter](/projects/buildmeter)，并为 [CFBox](/projects/cfbox) 提供真板验收环境。
+imx-forge 是[嵌入式 Linux 实践](/roadmap/03-linux/)的 i.MX6ULL 入口，与面向 Rockchip 的 [rk-forge](/projects/rk-forge) 并列。imx-forge 的构建流程消费固定版本的 [buildmeter](/projects/buildmeter)，也为 [CFBox](/projects/cfbox) 提供开发板验收环境。
 
 ## 链接
 
