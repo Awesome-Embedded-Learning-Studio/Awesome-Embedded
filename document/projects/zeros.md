@@ -4,14 +4,15 @@ title: "ZerOS"
 
 ## 简介
 
-用现代 C++23 从零编写的裸机 RTOS，面向 Cortex-M3：无堆、无 RTTI、无异常、无 C ABI。一套内核在桌面单测、Renode 与 QEMU 仿真以及真板环境上运行，同一套机制在三个环境里对照验证。
+ZerOS 是 AELS 自主维护的 C++23 裸机实时操作系统（RTOS），以 MIT 许可发布。读者可以跟着源码理解任务怎样切换、定时器怎样唤醒任务，以及中断怎样把后续工作交给普通任务。
 
-仓库以 MIT 许可发布，追求把每个运行时机制的代价讲清楚，适合想读懂一个 RTOS 而不是只会用一个 RTOS 的学习者。
+当前以 Cortex-M3 为基线，仓库列出了桌面单元测试、Renode、QEMU 和 Cortex-M3 开发板的验证入口。下一步计划移植到一块 Cortex-M4 开发板，并在 Linux 和原生 Windows 上提供无需开发板的任务实验。电脑上的实验用来验证事件顺序，不代表开发板上的实时表现。
 
 ## 与 AELS 的关系
 
-属于教学线「系统基础」分组，是 RTOS 方向的造轮子专题：从 [Tutorial_FreeRTOS](/projects/tutorial-freertos) 的概念通识出发，在读源码与自己实现之间选后者。它与 [Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 建立了联动，教程侧提供 C++ 工程化知识，ZerOS 提供实时系统落点。
+ZerOS 属于教学线的「系统与硬件基础」。[RTOSHub](/projects/rtoshub) 讲怎样使用实时操作系统，[Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp) 的连载用 ZerOS 带读者实现内核。可以从感兴趣的问题直接进入，无需先学完 RTOSHub。
 
 ## 链接
 
+- [ZerOS 规划](/plans/zeros)
 - [GitHub 仓库](https://github.com/Awesome-Embedded-Learning-Studio/ZerOS)

@@ -28,7 +28,7 @@ CLI 支持 run、dump-mem 与 snapshot-json 状态导出，端到端跑通过真
 
 ## 下一代方向
 
-方向是重写收官后按消费者补能力。消费者指真实使用这个模拟器的上游仓库，当前登记的候选是 ST-Forge 需要的模拟验证，以及组织内的 bootflint（公开后补入口）需要的 FLASH 模型。
+重写收官后按实际使用需求补能力。第二年为 [ST-Forge](/plans/st-forge) 配套电脑本地和网页模拟：本地验证课程用 GCC 构建的固件，网页端配合课程接入已适配的实验。首批实验和接入方式由两仓决定，不在本页另排课程。[bootflint](/plans/bootflint) 的 Flash 模型需求仍单独跟进。
 
 按消费者补，是因为一项模拟能力写完只是开始，有没有人真用、用的时候缺什么，只有真实消费者的反馈能回答。没有消费者的外设模型得不到使用反馈，还会变成持续的维护负担。
 
@@ -59,4 +59,4 @@ CLI 支持 run、dump-mem 与 snapshot-json 状态导出，端到端跑通过真
 - [学习地图 · MCU 实践](/roadmap/02-mcu/)
 - [组织路线与进行中](/todo/)
 - [micro-forge GitHub 仓库](https://github.com/Awesome-Embedded-Learning-Studio/micro-forge)
-- 相邻项目：[ST-Forge](/projects/st-forge)、[Tutorial_FreeRTOS](/projects/tutorial-freertos)、[BareMetal-Drivers](/projects/baremetal-drivers)
+- 相邻项目：[ST-Forge](/projects/st-forge)、[RTOSHub](/projects/rtoshub)、[BareMetal-Drivers](/projects/baremetal-drivers)

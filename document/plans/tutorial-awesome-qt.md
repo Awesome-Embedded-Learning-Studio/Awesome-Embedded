@@ -22,7 +22,7 @@ title: "Tutorial_AwesomeQt 规划"
 
 放量线排在收尾之后。model 栏按剩余清单复刻，复用 widget 栏跑通的发布流程。专家层补齐两篇深水区，QtBase 整卷完结。
 
-嵌入式 Qt 方向会讲工具链和 sysroot（交叉编译所用的目标系统库和头文件），再分别说明 i.MX6ULL、RK3568 和 RK3588 的板级差异。等 lightroot 提供可复做的 QEMU 镜像样例，或中心站的联合构建可以使用后，再开工。
+嵌入式 Qt 方向会讲工具链和 sysroot（交叉编译所用的目标系统库和头文件），再分别说明 i.MX6ULL、RK3568 和 RK3588 的板级差异。等 [lightroot](/plans/lightroot) 提供可复做的 Linux QEMU 镜像样例再开工，不等中心站的联合构建。
 
 ## 近期要做的事
 

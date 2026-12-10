@@ -1,15 +1,14 @@
 // 中心站「路线与进行中」的公开数据源（单一真相源）。
 // 只登记已拍板的方向级事项，每条写三样：终点、现在的位置、去哪里看细节。
 // 单一仓库的任务级细节留在各仓自己的 TODO 里，本文件不收，格式说明见
-// document/todo/index.md。各仓条目的「终点」和《第二年各仓定位》的「第二年年底」
-// 抄同一份，改一处要同步另一处。
+// document/todo/index.md。条目的「终点」沿用 document/plans/ 中的年度目标与验收口径。
 // 维护约定：只手写，不从 orgorg 自动导出（导出默认拒绝）。日期粒度到月，
 // 不对外承诺任何节奏。状态：queued 已拍板未领取 / active 进行中（封顶 4 条，
 // 对齐总规划的并行容量）/ done 已完成。
 export type TodoStatus = 'queued' | 'active' | 'done'
 export type TodoTrack = 'central' | 'learning' | 'product' | 'infra'
-/** 路线总图的四个阶段。hub 是中心站自己的事，ongoing 是不归任何阶段的常年维护 */
-export type TodoPhase = 'hub' | 1 | 2 | 3 | 4 | 'ongoing'
+/** 年度总规划的四个交付阶段，以及中心站、年底联合验收和常年维护。 */
+export type TodoPhase = 'hub' | 1 | 2 | 3 | 4 | 'year-end' | 'ongoing'
 
 export interface TodoItem {
   id: string
@@ -37,7 +36,7 @@ export const trackLabels: Record<TodoTrack, { title: string }> = {
   infra: { title: '基建' },
 }
 
-export const phaseOrder: TodoPhase[] = ['hub', 1, 2, 3, 4, 'ongoing']
+export const phaseOrder: TodoPhase[] = ['hub', 1, 2, 3, 4, 'year-end', 'ongoing']
 
 export const phaseLabels: Record<TodoPhase, { title: string }> = {
   hub: { title: '中心站' },
@@ -45,6 +44,7 @@ export const phaseLabels: Record<TodoPhase, { title: string }> = {
   2: { title: '阶段二 · 单片机线成型' },
   3: { title: '阶段三 · 嵌入式 Linux 工程与自研系统' },
   4: { title: '阶段四 · 交给读者' },
+  'year-end': { title: '2027 年底 · 联合验收' },
   ongoing: { title: '常年维护' },
 }
 
@@ -175,13 +175,38 @@ export const todoItems: TodoItem[] = [
   },
   {
     id: 'st-forge-revive',
-    title: 'ST-Forge 正文成型',
+    title: 'ST-Forge 架构与外设课程',
     track: 'learning',
     status: 'queued',
     phase: 2,
     projectSlug: 'st-forge',
-    goal: 'P0 到 P3 的正文写完，每个实验标明验证到了哪一层，点灯模板和正文归位。',
-    now: '点灯模板和正文归位中，仓库实现仍在早期建设阶段（2026-12）',
+    goal: '到 2027 年 12 月 8 日，读者能用 C 在 STM32F103 上理解 Cortex-M3 怎样执行程序、访问内存和处理中断，并能查阅手册、配置和验证常见外设，完成基本的单片机控制。',
+    now: '主分支已有点灯模板和环境教程，全年课程方向已定（2026-12）',
+    detail: '/plans/st-forge',
+    month: '2026-12',
+  },
+  {
+    id: 'rtoshub-rebuild',
+    title: 'RTOSHub 双路线重构',
+    track: 'learning',
+    status: 'queued',
+    phase: 2,
+    projectSlug: 'rtoshub',
+    goal: '第二年交付可独立跟做的 RT-Thread 和 FreeRTOS 两条新课程，读者可以任选其一，在电脑上复做同题项目并验证任务、定时和队列行为。',
+    now: '公开仓已更名，原有 FreeRTOS 示例和 RT-Thread 对照用作重构素材（2026-12）',
+    detail: '/plans/rtoshub',
+    month: '2026-12',
+  },
+  {
+    id: 'zeros-m4-host',
+    title: 'ZerOS 的 M4 移植和无板任务实验',
+    track: 'learning',
+    status: 'queued',
+    phase: 2,
+    projectSlug: 'zeros',
+    goal: '第二年保持 Cortex-M3 基线可用，在一块 Cortex-M4 开发板上验证任务切换、定时唤醒和中断交接，并在 Linux 与原生 Windows 上复做同一份无板任务实验。',
+    now: '已有 Cortex-M3 入口和独立的主机单测构建，M4 移植与双主机实验待验证（2026-12）',
+    detail: '/plans/zeros',
     month: '2026-12',
   },
   {
@@ -214,9 +239,22 @@ export const todoItems: TodoItem[] = [
     status: 'queued',
     phase: 3,
     projectSlug: 'cinux',
-    goal: 'ARMv7 端口从 QEMU 走到 i.MX6ULL 开发板，进到 shell 并运行一个自己写的用户程序，串口日志存档。',
+    goal: 'ARMv7 端口在 i.MX6ULL 上沿用 U-Boot 启动，进入 shell 并运行一个自写程序，保存串口日志。QEMU 可重放同一路径。',
+    detail: '/plans/cinux#原有开发板验收',
     now: 'ARMv7 端口在 QEMU 里运行，还没上板（2026-11）',
     month: '2026-11',
+  },
+  {
+    id: 'cinux-joint-system',
+    title: 'Cinux 独立内核与图形用户态联合交付',
+    track: 'product',
+    status: 'queued',
+    phase: 'year-end',
+    projectSlug: 'cinux',
+    goal: '到 2027 年底，Cinux 以独立内核交付。在 x86-64 QEMU 中用 bootflint 装载内核，挂载 lightroot 组装的根文件系统并进入 CFBox shell，再在 Cinux 本机启动由 visor 支持的 vesper，从桌面打开并操作一个 CFDesktop 独立应用。',
+    now: '年度必验和各仓分工已定，新的引导交接、根文件系统和图形应用尚未联验（2026-12）',
+    detail: '/plans/cinux',
+    month: '2026-12',
   },
   {
     id: 'penguinlab-research',
@@ -249,9 +287,9 @@ export const todoItems: TodoItem[] = [
     status: 'queued',
     phase: 'ongoing',
     projectSlug: 'lightroot',
-    goal: 'lightroot 产出 QEMU 能跑的镜像样例，没板子的读者也能做实验。',
-    now: '已有 i.MX 配置和镜像方向，执行与 rootfs 闭环还没完整（2026-12）',
-    detail: 'https://github.com/Awesome-Embedded-Learning-Studio/lightroot',
+    goal: 'lightroot 交付可在 QEMU 独立启动并进入命令行的 Linux 镜像，没板子的读者也能复验。',
+    now: '已有 i.MX 构建配置，Linux 的独立 QEMU 样例待复验（2026-12）',
+    detail: '/plans/lightroot',
     month: '2026-12',
   },
   {
@@ -266,14 +304,15 @@ export const todoItems: TodoItem[] = [
     month: '2026-12',
   },
   {
-    id: 'joint-release',
-    title: '联合发行',
-    track: 'infra',
+    id: 'aex-video-and-library',
+    title: 'aex 视频站与 C++ 基础库',
+    track: 'learning',
     status: 'queued',
-    phase: 'ongoing',
-    goal: '一条命令克隆全部相关仓库，本地门户串起全部文档站，三道门槛后推进。',
-    now: '排队中，未开工（2026-10）',
-    detail: '/plans/central-station/',
-    month: '2026-10',
+    phase: 4,
+    projectSlug: 'aex',
+    goal: '跑通 AELS 的 C++ 视频站和共享基础库分发，再按各仓的真实需求持续建设。',
+    now: '已有视频合集、配套文档入口和基础库接入说明，两条路径待复验（2026-12）',
+    detail: '/plans/aex',
+    month: '2026-12',
   },
 ]

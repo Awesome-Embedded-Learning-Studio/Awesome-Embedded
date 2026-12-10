@@ -50,7 +50,7 @@ CORE_REPOS = ["EmbedBox", "C-Journey"]
 # clone cannot see them. Append a repo here only after it goes public and is
 # registered in org-repos.yml.
 TRACKS = {
-    "fundamentals": ["EmbedBox", "C-Journey", "Tutorial_FreeRTOS", "PenguinLab",
+    "fundamentals": ["EmbedBox", "C-Journey", "RTOSHub", "PenguinLab",
                      "Tutorial_AwesomeHardware", "Tutorial_AwesomeQt",
                      "Tutorial_AwesomeModernCPP"],
     "mcu":          ["ST-Forge", "BareMetal-Drivers", "micro-forge", "libestdx"],

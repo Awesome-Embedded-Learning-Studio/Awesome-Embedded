@@ -24,11 +24,20 @@ flowchart TD
 - 有 i.MX6ULL，可以直接从 [imx-forge](/roadmap/03-linux/imx-forge) 入门。它带读者从试跑系统走到驱动、用户态应用和镜像交付。
 - 有 Rockchip 开发板，可以直接从 [rk-forge](/roadmap/03-linux/rk-forge) 入门。共同基础在本仓学，再按手头的板选项目。不要求先学 imx-forge，也不要求依次购买全部开发板。各板的构建产物和实测记录分别核对。
 
+## 没有开发板时从哪里开始
+
+- 选 [imx-forge](/roadmap/03-linux/imx-forge)，用 QEMU 模拟 i.MX6UL EVK，跟做内核直启并检查登录提示符。直启会绕过 U-Boot，引导过程另看板上日志。
+- 选 [rk-forge 的 QEMU 实验][rk-sim]，跟做部分 RK3568、RK3588 实验。学 Android 应用时，你也可以在 Android Studio 的模拟器里验证应用行为。
+
+模拟器的记录和板上记录分开看。启动介质、实际外设和硬件性能需要用对应开发板验证。
+
 ## 系统知识与平台实践允许交叉
 
 [PenguinLab](/projects/penguin-lab) 以 Linux 为例讲操作系统基础，也有内核和驱动专题。已有的 QEMU 实验不用开发板。你可以独立学习，也可以在板级实践中遇到内存、中断或驱动问题时，回来查对应的机制。
 
-[devtree-journey](/projects/devtree-journey) 用讲义和可跟做的实验讲 Linux 与 U-Boot 的设备树。你可以在进入平台前拿它练手，也可以等改设备树遇到问题时回来查。[第二年规划](/plans/devtree-journey)写明无板排错路线和自己编译设备树的工程训练。
+[devtree-journey](/projects/devtree-journey) 用实验讲 Linux 与 U-Boot 怎样读取设备树，也就是软件用来识别硬件的描述。没有板子，可以练习编译设备树，在 QEMU 启动 Linux 后检查它实际加载的内容。设备缺失的完整排错实训和自写编译器仍在[规划](/plans/devtree-journey)中。
+
+想读引导源码时，可以查 [bootflint 的 U-Boot 源码册][uboot-book]，对照 U-Boot 怎样把内核和设备树交给 Linux。现成 U-Boot 的 ARM64 QEMU 对照实验仍在规划中。上 Linux 平台课时，你可以直接用现有的引导程序。
 
 imx-forge 和 rk-forge 会在具体板卡的教程里解释用到的机制。QEMU 可以用来观察内核行为，实际板卡的启动链、厂商补丁、设备树和电气行为仍要对照开发板的资料与验证记录。
 
@@ -44,4 +53,7 @@ imx-forge 和 rk-forge 会在具体板卡的教程里解释用到的机制。QEM
 
 ## 验收证据
 
-我们希望平台仓库尽量留下可以复查的交付证据：源码版本、工具链和配置、构建命令、产物 hash、串口或测试日志、目标板信息、已知限制和迁移说明。QEMU 能把学习门槛降下来，但启动介质、外设、电气和平台兼容，最后还是要靠真板验证。
+复做实验时，可以用记录里的源码版本、工具链和配置重跑构建，再用串口或测试日志核对结果。涉及镜像与开发板时，还要核对镜像校验值、板型和已知限制。换板后原有记录只作参考。
+
+[uboot-book]: https://github.com/Awesome-Embedded-Learning-Studio/bootflint/blob/f93968417d5340351c64460f9a6571eef2b641ff/document/tutorials/vol4-uboot/index.md
+[rk-sim]: https://github.com/Awesome-Embedded-Learning-Studio/rk-forge/blob/7b84a66/sim/README.md#L28-L43

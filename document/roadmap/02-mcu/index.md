@@ -4,40 +4,41 @@ title: "MCU 实践"
 
 # MCU 实践
 
-当前我们把 MCU 教学集中建设在 STM32 路线上。学习者带着基本工具能力和足够的 C 语言能力进入 [ST-Forge](/roadmap/02-mcu/st-forge)。课程终点不提前指定某个综合产品，由实际建设和验证逐步形成。
+想学单片机（MCU），可以从 [ST-Forge 的 STM32F103 学习路线](/roadmap/02-mcu/st-forge) 选实验。你可以边做边补实验用到的 C 语言和构建工具。
 
 ## 当前主线：ST-Forge
 
-ST-Forge 以 STM32F1 / Cortex-M3 为主要教学平台，课程主轴 2026-10-24 起定为 Cortex-M3 处理器架构。我们从工具链和最小工程出发，一路经过处理器本体、内存系统、异常与中断、启动与时钟、链接与运行时和调试系统，外设在其中作为架构的应用案例出现，最后到 RTOS 的架构视角和收官项目。
+从现有环境教程和点灯模板入手，用 C 了解 Cortex-M3 怎样执行程序、访问内存和处理中断，再查手册配置外设并验证通信。学过 [C 语言的多文件构建与链接](/roadmap/01-fundamentals/)，就可以试着读模板里的启动代码和链接脚本，看看程序怎样运行到 `main.c`。课程章节和配套实验仍在建设。
 
-课程设计已经做得细致，但实现仍处在早期建设阶段。我们在本站只按已经存在的代码和验证证据描述进度，不把课程目录当作全部完成。
+## 同一款芯片的 C++ 应用路线
+
+如果你想在 STM32F103 上写现代 C++ 应用，可以跟 [ModernCPP 的 F103 教程][f103]，在 HAL（厂商的硬件抽象库）上写应用代码，用 Renode 模拟器运行，不必买板。已有内容包括时间站和模式站的日志系列，I2C 和换芯片站仍是占位。你可以把它和 ST-Forge 对照：ST-Forge 讲芯片和外设怎样工作，F103 教程讲如何组织应用。
 
 ## 周围的支持仓库
 
-这些仓库围着 ST-Forge 转，我们把它们的作用和边界列在下面。它们不是学习顺序。
+按需要查阅配套工具和资料，不必按表格顺序学习。
 
 | 仓库 | 对 ST-Forge 的作用 | 边界 |
 |---|---|---|
-| [micro-forge](/projects/micro-forge) | 为受支持的 STM32F103 固件提供确定性模拟、故障注入和 CI 入口 | 只覆盖已经实现和回归的 CPU/外设行为，不替代真板 |
-| [Tutorial_FreeRTOS](/projects/tutorial-freertos) | 在 Host 上解释任务、队列、同步和调度语义 | 不证明 STM32 上的实时性、移植和外设行为 |
+| [micro-forge](/projects/micro-forge) | 为受支持的 STM32F103 固件提供模拟、故障注入和自动化验证入口 | 模拟仅覆盖已实现并验证的行为 |
+| [RTOSHub](/projects/rtoshub) | 可用现有 FreeRTOS 示例在电脑上学习任务、队列、同步和调度。新版计划提供 FreeRTOS 和 RT-Thread 两条独立课程 | 可按需选读。电脑实验不能验证 STM32 上的实时性、移植和外设行为 |
 | [Tutorial_AwesomeHardware](/projects/tutorial-awesome-hardware) | 补充读手册、电源、电路、接口和板级调试知识 | 当前 MCU 硬件内容仍在逐步建设 |
 | [BareMetal-Drivers](/projects/baremetal-drivers) | 通用 C 器件与协议驱动，后续并入 ST-Forge | 通用层不绑定 STM32，现有入口暂留 |
 | [bareline](/projects/bareline) | 无堆、无异常的 C++ 串口 shell，后续并入 libestdx | 迁移验收前继续用现有入口 |
 | [libestdx](/projects/libestdx) | ModernCPP 的 C++23 器件组件，后续承接串口 shell | 是 C++ 选读，不作为 ST-Forge C 主课的前置 |
 
-## 验证怎样逐步晋升
+## 怎样验证实验
 
-```text
-纯逻辑 Host 测试
-    → micro-forge 中验证受支持的功能语义与故障
-    → STM32F103 真板实验
-    → 成熟、可复用的代码资产
-```
+读者可以在普通电脑上测试不依赖芯片的逻辑，在 micro-forge 里验证它已支持的芯片行为，再按实验需要到 STM32F103 开发板实测。实际电平、通信时序、功耗、模拟信号和板级兼容要在开发板上验证。每个实验只记录实际通过的环境，不要求所有实验都用同一套验证步骤。
 
-验证和资产按上面四层晋升，实验不必层层走全，我们也不承诺所有实验都经过完全相同的层次。
+ST-Forge 计划用 micro-forge 验证由 GCC 构建的课程固件，也计划在网页上接入已适配的实验。现在你可以按各实验注明的环境选题。
 
-模拟器证明指令、寄存器、异常、协议状态机和确定性外设语义，电气、时序、功耗、模拟信号和板级兼容交给真板。我们要求每个实验写清自己实际通过了哪一层。
+## 学完基础后可以选哪条路
 
-## 关于综合项目
+如果想自己写实时操作系统（RTOS），可以跟 [ZerOS 内核实现连载][zeros]，按教程对应的提交练习任务切换和定时唤醒。没有开发板也可以从 [ZerOS](/projects/zeros) 的桌面单元测试、Renode 或 QEMU 入口开始。只想学会使用 RTOS，可以选 RTOSHub，不用跟写内核。
 
-MCU 路线不预定统一的结课工程。ST-Forge 是否以及怎样形成综合课程项目，以后由已经完成的内容、验证能力和真实需求决定，真到了那一步，我们再在项目目录单独登记。
+想自己写引导程序，可以跟 [bootflint 的复位与串口教程][bootflint]。你可以在 QEMU 模拟的 Cortex-M3 上检查预期的串口输出，看看芯片复位后怎样进入自己的代码。让引导程序启动独立构建的应用、通过串口校验和更新镜像，仍是 [bootflint 的计划](/plans/bootflint)。串口更新要在 Blue Pill 上验证。你不用做完 x86-64 或 i.MX6ULL 的引导实验才来学 Cortex-M。
+
+[f103]: https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeModernCPP/vol8-domains/embedded/f103/
+[zeros]: https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeModernCPP/vol8-domains/embedded/zeros/
+[bootflint]: https://github.com/Awesome-Embedded-Learning-Studio/bootflint/blob/f93968417d5340351c64460f9a6571eef2b641ff/document/journey/index.md

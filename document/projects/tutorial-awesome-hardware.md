@@ -20,9 +20,10 @@ title: "Tutorial_AwesomeHardware"
 
 ## 与 AELS 的关系
 
-属于教学线「系统与硬件基础」分组，是嵌入式学习的硬件地基：在进入 [Tutorial_AwesomeModernCPP](/projects/tutorial-awesome-modern-cpp)、[Tutorial_AwesomeQt](/projects/tutorial-awesome-qt) 或各平台工坊之前，按需补齐电路、电子、PCB 与板级调试基本功。它是 `Tutorial_Awesome*` 系列的硬件分支。
+属于教学线「系统与硬件基础」分组。首批读图笔记可参考 [ST-Forge](/projects/st-forge) 的用例，读者可以在电脑上对照原理图和数据手册，不用先买板或仪器。笔记可随用随查，不是平台教程的前置。
 
 ## 链接
 
 - [GitHub 仓库](https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeHardware)
 - [在线站点](https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeHardware/)
+- [硬件笔记规划](/plans/tutorial-awesome-hardware)
