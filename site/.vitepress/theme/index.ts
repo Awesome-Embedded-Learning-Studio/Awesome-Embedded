@@ -17,6 +17,7 @@ import MermaidLightbox from './components/MermaidLightbox.vue'
 import BlogList from './components/BlogList.vue'
 import TodoBoard from './components/TodoBoard.vue'
 import IssueBoard from './components/IssueBoard.vue'
+import PlanCatalog from './components/PlanCatalog.vue'
 import { setupMermaid } from './mermaid-client'
 import './custom.css'
 
@@ -51,5 +52,6 @@ export default {
     app.component('BlogList', BlogList)
     app.component('TodoBoard', TodoBoard)
     app.component('IssueBoard', IssueBoard)
+    app.component('PlanCatalog', PlanCatalog)
   },
 } satisfies Theme

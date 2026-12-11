@@ -1,5 +1,7 @@
 ---
 title: "项目规划"
+pageClass: plans-page
+aside: false
 ---
 
 # 项目规划
@@ -8,14 +10,17 @@ title: "项目规划"
 
 ## AELS 第二年年度规划
 
-**周期：2026 年 12 月 8 日至 2027 年 12 月 8 日。** 总站约定交付方向、跨仓交接和验收证据。四个阶段只排先后，不分配月份。各仓自己排开发计划，有依赖的项目等依赖就绪后再验收，已经能做的实验可以继续推进。
+这一波，我们的周期是从2026年的12月8号算起，到大约 2027 年 12 月 8 日。
+
+Awesome-Embedded作为一个总站，咱们只是聊聊每个仓库一个大致的规划，具体每个仓库做什么，进展如何，还请各位移步到对应的仓库查看细节。
+
+> 就像各位老板定的大而空的bug，我们这里也有点像，比较笼统，有个大致的概念
 
 ### 第二年结束时，读者能做什么
 
-我们主要面向学生和想继续学习的上班族，优先照顾汇编、C、C++ 和 Python，教学重点是 C++。每条学习路线都要写明没有开发板可以做到哪一步，读者做到那里就算跟上课程。课程的无板检查和项目的开发板验收分别记录。
-
-- **完成一个嵌入式 Linux 工程。** 到 2027 年 12 月 8 日，[imx-forge](/plans/imx-forge) 交付一套能从源码复建的 i.MX6ULL Linux 系统和一组工程项目。读者能按同版教程构建并启动系统，选一个项目修改，重建镜像并复验。项目可以独立跟做，也能用 Buildroot（构建根文件系统的工具）装进同一份镜像。教程在项目用到引导、内核和设备树时讲清所需基础，分别附开发板与 QEMU 模拟器的复做步骤、运行记录和验证范围。[嵌入式 Linux 学习地图](/roadmap/03-linux/)可按平台选入口。
-- **亲手写系统软件并运行。** 读者用汇编、C 或 C++ 编写程序。在 x86-64 电脑上尽可能运行或模拟，不要求模拟开发板的所有行为。在 Cortex-A 路线上，用现成 U-Boot 在 i.MX6ULL 上启动 Cinux，运行一个自写的用户程序。在单片机（MCU）路线上，在 STM32F103C8T6 Blue Pill 上验证自写的引导程序和应用。i.MX6ULL 是本年唯一要求实测的 Cortex-A 开发板，RK3506B、RK3568 和 RK3588 保留各自的长期方向。[单片机实践](/roadmap/02-mcu/)和[自研系统学习路线](/roadmap/04-specialty/)有课程入口。
+- 了解C/C++编程语言，了解嵌入式MCU和Linux比较常规的内容（不搞花的），基本上能在MCU（以STM32F103C8T6为例子）和嵌入式Linux开发板（比如说经典的i.mx6ull和RK系列）上跑起来自己裁剪和定制的系统
+- **完成一些嵌入式 Linux 工程。** 。到 2027 年 12 月 8 日，[imx-forge](/plans/imx-forge) 和[rk-forge](/plans/rk-forge) 可以分别交付一套能从源码复建的 i.MX6ULL Linux 系统和一组工程项目。读者能按同版教程构建并启动系统，选一个项目修改，重建镜像并复验。项目可以独立跟做，也能用 Buildroot（构建根文件系统的工具）装进同一份镜像。我们的教程在项目用到引导、内核和设备树时讲清所需基础，分别附开发板与 QEMU 模拟器的复做步骤、运行记录和验证范围。[嵌入式 Linux 学习地图](/roadmap/03-linux/)可按平台选入口。
+- **亲手写系统软件并运行。** 。这个比较艰难。我们希望使用汇编、C 或 C++ 编写程序。在 x86-64 电脑上尽可能运行或模拟，不要求模拟开发板的所有行为。在 Cortex-A 路线上，用现成 U-Boot 在 i.MX6ULL 上启动 Cinux，运行一个自写的用户程序。在单片机（MCU）路线上，在 STM32F103C8T6 Blue Pill 上验证自写的引导程序和应用。i.MX6ULL 是本年唯一要求实测的 Cortex-A 开发板，RK3506B、RK3568 和 RK3588 保留各自的长期方向。[单片机实践](/roadmap/02-mcu/)和[自研系统学习路线](/roadmap/04-specialty/)有课程入口。
 
 自研范围从厂商固件交出控制权之后算起。我们沿用 PC 的 UEFI 固件和芯片内固化的 Boot ROM，允许复用开发板的内存初始化配置。PC、i.MX6ULL、Blue Pill 的独立引导由 bootflint 实现，Cinux 的 i.MX6ULL 验收仍用 U-Boot。单片机可用 ZerOS 实时内核或直接运行裸机程序，Cortex-A 的自研内核是 Cinux。读者编写用户程序时可沿用 GCC 工具链。Cinux 的「自编译」指它能运行 GCC 编译自身。
 
@@ -70,27 +75,4 @@ i.MX6ULL 用于 Linux 工程、Cinux 开发板运行和 bootflint 独立启动�
 
 已有规划的仓库直接查对应页面。工具、迁移和配套仓库见[其他仓库的定位与交接](/plans/repository-roles)。
 
-- [中心站长期建设规划（Awesome-Embedded）](/plans/central-station)
-- [Cinux 内核与联合交付规划](/plans/cinux)
-- [Cinux-Book 教程规划](/plans/cinux-book)
-- [CFBox 用户态工具规划](/plans/cfbox)
-- [vesper 桌面规划](/plans/vesper)
-- [CFDesktop 规划](/plans/cfdesktop)
-- [imx-forge 规划](/plans/imx-forge)
-- [rk-forge 规划](/plans/rk-forge)
-- [eai 规划](/plans/eai)
-- [Tutorial_AwesomeModernCPP 规划](/plans/tutorial-awesome-modern-cpp)
-- [Tutorial_AwesomeQt 规划](/plans/tutorial-awesome-qt)。第二年收尾进阶层的文风修订，清完待审项，补齐专家层的信号槽与事件循环两篇。嵌入式 Qt 教程等 lightroot 的 QEMU 镜像样例就绪后开工。
-- [C-Journey 规划](/plans/c-journey)
-- [EmbedBox 规划](/plans/embedbox)
-- [ST-Forge 规划](/plans/st-forge)
-- [Tutorial_AwesomeHardware 硬件笔记规划](/plans/tutorial-awesome-hardware)
-- [aex 视频站与 C++ 基础库规划](/plans/aex)。已并入 CFDesktop 的旧同名基础库由 CFDesktop 维护。
-- [C++ 专题研究规划：配置文件与内存](/plans/cpp-research)，由 Tutorial_cpp_SimpleIniParser 和 anatomy_memory 两仓共用。
-- [RTOSHub 规划](/plans/rtoshub)
-- [ZerOS 规划](/plans/zeros)
-- [PenguinLab 规划](/plans/penguin-lab)
-- [devtree-journey 规划](/plans/devtree-journey)
-- [lightroot 规划](/plans/lightroot)。除镜像交付外，更新 README 的状态说明和过时的厂商源码引用。
-- [micro-forge 规划](/plans/micro-forge)
-- [bootflint 规划](/plans/bootflint)
+<PlanCatalog />
