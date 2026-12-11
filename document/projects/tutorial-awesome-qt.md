@@ -6,14 +6,13 @@ title: "Tutorial_AwesomeQt"
 
 ## 简介
 
-Qt 6 系统教程，按入门 / 进阶 / 专家三层分级组织，覆盖 QtBase、QtGui、QtWidgets、QtNetwork 与 QML 等模块。不只是 API 文档搬运，更着重解释常见坑点与底层机制：`connect` 什么时候不生效、`Q_OBJECT` 宏做了什么、信号槽跨线程要注意什么。
+聚焦 C++ 和 Qt Widgets 的 Qt 6 中文教程。新版入门把同一主题的用法和内部机制放在一篇里，读者可以先做程序，再回头读原理。Qt 源码分析有独立入口。旧版教程已归档，不再维护。
 
-入门篇已经完成，进阶与专家篇持续建设；配套自定义 Widget 库与可直接运行的示例，各篇进度以仓库为准。
+桌面项目路线仍在建设。目标是让读者跟做一个可复现的项目，再独立写出一个满足自己需求、能从源码构建运行的 GUI 程序。
 
 ## 前置知识
 
-- C++ 基础（类、继承、指针、模板）
-- CMake 或 qmake 基本使用
+会写基本的 C++ 程序，了解类、继承、指针和模板即可开始。没有用过 CMake 的读者可以跟[新版环境搭建篇](https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeQt/beginner/00-environment-setup/)做第一个工程。
 
 ## 与 AELS 的关系
 
@@ -21,5 +20,6 @@ Qt 6 系统教程，按入门 / 进阶 / 专家三层分级组织，覆盖 QtBas
 
 ## 链接
 
+- [第二年规划](/plans/tutorial-awesome-qt)
 - [GitHub 仓库](https://github.com/Awesome-Embedded-Learning-Studio/Tutorial_AwesomeQt)
 - [在线文档站](https://awesome-embedded-learning-studio.github.io/Tutorial_AwesomeQt/)

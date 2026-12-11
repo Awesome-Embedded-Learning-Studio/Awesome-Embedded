@@ -7,8 +7,8 @@
 // 对齐总规划的并行容量）/ done 已完成。
 export type TodoStatus = 'queued' | 'active' | 'done'
 export type TodoTrack = 'central' | 'learning' | 'product' | 'infra'
-/** 年度总规划的四个交付阶段，以及中心站、年底联合验收和常年维护。 */
-export type TodoPhase = 'hub' | 1 | 2 | 3 | 4 | 'year-end' | 'ongoing'
+/** 年度总规划的四个交付阶段，以及中心站、年底联合验收、年度并行专题和常年维护。 */
+export type TodoPhase = 'hub' | 1 | 2 | 3 | 4 | 'year-end' | 'parallel' | 'ongoing'
 
 export interface TodoItem {
   id: string
@@ -36,7 +36,7 @@ export const trackLabels: Record<TodoTrack, { title: string }> = {
   infra: { title: '基建' },
 }
 
-export const phaseOrder: TodoPhase[] = ['hub', 1, 2, 3, 4, 'year-end', 'ongoing']
+export const phaseOrder: TodoPhase[] = ['hub', 1, 2, 3, 4, 'year-end', 'parallel', 'ongoing']
 
 export const phaseLabels: Record<TodoPhase, { title: string }> = {
   hub: { title: '中心站' },
@@ -45,6 +45,7 @@ export const phaseLabels: Record<TodoPhase, { title: string }> = {
   3: { title: '阶段三 · 嵌入式 Linux 工程与自研系统' },
   4: { title: '阶段四 · 交给读者' },
   'year-end': { title: '2027 年底 · 联合验收' },
+  parallel: { title: '年度并行专题' },
   ongoing: { title: '常年维护' },
 }
 
@@ -301,6 +302,18 @@ export const todoItems: TodoItem[] = [
     goal: '到 2027 年 12 月 8 日，读者能在普通电脑上跑通并解释一个 AI 推理示例，也能说明把它部署到嵌入式设备时要改什么、怎么验证。',
     now: '年度方向已定。已有基础讲义和上位机示例，部署实测按硬件条件推进（2026-12）',
     detail: '/plans/eai',
+    month: '2026-12',
+  },
+  {
+    id: 'awesomeqt-own-gui',
+    title: 'AwesomeQt 新版桌面程序实践',
+    track: 'learning',
+    status: 'queued',
+    phase: 'parallel',
+    projectSlug: 'tutorial-awesome-qt',
+    goal: '第二年，读者能沿 AwesomeQt 新版教程搭好 Qt 6 开发环境，跟做一个 Qt Widgets 桌面项目，再用学到的布局、信号槽和事件处理，独立做出一个满足自己需求、能从源码构建运行的 GUI 程序。',
+    now: '新版入门和源码分析已上线，旧版已归档，首个桌面项目仍在规划（2026-12）',
+    detail: '/plans/tutorial-awesome-qt',
     month: '2026-12',
   },
   {

@@ -347,9 +347,9 @@ export const projects: AelsProject[] = [
     kind: '技术教程',
     domains: ['Qt', 'GUI'],
     stage: 'building',
-    position: '系统学习 Qt 6；稳定能力可由产品组件提供真实消费和升级案例。',
-    description: 'Qt 学习仓库，不把整个 CF 产品线复制为教程。',
-    evidence: '已有大规模教程内容；需要继续加强精细化与工程验证。',
+    position: '从 Qt 6 入门走到用 Qt Widgets 开发自己的 GUI 程序。',
+    description: '源码分析可独立选读，桌面项目是新版优先方向。',
+    evidence: '新版入门和源码分析入口已上线，旧教程已归档，项目路线待交付。',
     relations: ['可选取 QuarkWidgets 或 CF 产品中的稳定组件做工程交接'],
   },
   {

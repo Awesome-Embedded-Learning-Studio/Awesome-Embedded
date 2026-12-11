@@ -59,9 +59,9 @@ export const planSections: PlanSection[] = [
       {
         slug: 'tutorial-awesome-qt',
         title: 'Tutorial_AwesomeQt',
-        summary: '中文 Qt 6 教程，入门与进阶层已收官，专家层在写源码剖析。',
+        summary: 'Qt 6 中文教程，新版合并入门和进阶，源码分析可独立选读。',
         tags: ['Qt', '教程'],
-        note: '第二年收尾进阶层文风修订，补齐专家层的信号槽与事件循环两篇。嵌入式 Qt 教程等 lightroot 的 QEMU 镜像样例就绪后开工。',
+        note: '第二年从一个可复做的 Qt Widgets 桌面项目出发，让读者做出能从源码构建运行的 GUI 程序。嵌入式 Qt 等 lightroot 的 Linux QEMU 镜像。',
       },
       {
         slug: 'aex',

@@ -36,7 +36,7 @@ title: "工具、语言与工程基础"
 - [PenguinLab](/projects/penguin-lab)：以 Linux 为例学操作系统基础，也可按问题查内核和驱动研究。
 - [RTOSHub](/projects/rtoshub)：在电脑上学任务、队列、同步和调度。新版计划提供 FreeRTOS 和 RT-Thread 两条独立课程。
 - [Tutorial_AwesomeHardware](/projects/tutorial-awesome-hardware)：电源、电路、器件、接口和板级调试知识。
-- [Tutorial_AwesomeQt](/projects/tutorial-awesome-qt)：Qt 6 与 GUI 应用开发。
+- [Tutorial_AwesomeQt](/projects/tutorial-awesome-qt)：会写基本的 C++ 程序后，可以从新版 Qt 6 入门搭环境、做出第一个窗口。再往下可以选读源码分析，或等[桌面项目路线](/plans/tutorial-awesome-qt)发布后跟做一个 Qt Widgets 项目，再独立开发自己的 GUI 程序，从源码构建并运行。
 - [ZerOS](/projects/zeros)：AELS 自主维护的 C++23 裸机实时操作系统，适合按需研究任务切换和定时器的实现。
 
 这些内容你可以在进入平台前学，也可以在 ST-Forge、imx-forge 或 rk-forge 中遇到真实问题后再回来补。
